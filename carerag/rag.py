@@ -65,6 +65,9 @@ def parse_citations(answer: str, n_sources: int) -> list[int]:
     return nums
 
 
+_REFUSAL_LINE = re.compile(r"\s*I (?:don['’]t|do not) know from these sources\.?", re.IGNORECASE)
+
+
 def is_refusal(answer: str) -> bool:
     norm = answer.lower().replace("’", "'")
     return "i don't know from these sources" in norm or "i do not know from these sources" in norm
@@ -114,6 +117,11 @@ def answer(question: str, cfg: RagConfig = DEFAULT, llm: LLM | None = None,
 
     cited = parse_citations(raw, len(hits))
     refused = is_refusal(raw)
+    if refused and cited:
+        # The model gave a cited partial answer and then appended the refusal sentence
+        # (rule 4 vs rule 3 of the prompt). Keep the cited part; drop the contradictory line.
+        raw = _REFUSAL_LINE.sub("", raw).strip()
+        refused = is_refusal(raw)
     uncited = not refused and not cited
     final = REFUSAL if (refused or uncited) else raw
 

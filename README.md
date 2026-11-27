@@ -180,13 +180,16 @@ Full auto-generated tables, including the five worst answers: [`results/RESULTS.
 
 | config | Hit@1 | Hit@5 | MRR | Hit@1 factual (20) | Hit@1 stressed (8) | Hit@1 Hinglish (4) |
 |---|---|---|---|---|---|---|
-| dense, 180 words (baseline) | 82.1 | 96.4 | 0.892 | 85.0 | 75.0 | 50.0 |
-| BM25, 180 words | **89.3** | 96.4 | **0.929** | **100** | 62.5 | **100** |
-| **hybrid (RRF), 180 words — default** | 82.1 | **100** | 0.893 | 85.0 | 75.0 | 75.0 |
-| dense, 400 words | 75.0 | 96.4 | 0.849 | 75.0 | 75.0 | 50.0 |
-| hybrid, 400 words | 75.0 | **100** | 0.858 | 80.0 | 62.5 | 50.0 |
-| dense, multilingual MiniLM | 71.4 | 92.9 | 0.801 | 70.0 | 75.0 | 50.0 |
-| hybrid, multilingual MiniLM | 75.0 | **100** | 0.843 | 75.0 | 75.0 | 75.0 |
+| dense, 180 words (baseline) | **82.1** | 96.4 | 0.892 | 85.0 | **75.0** | 50.0 |
+| BM25, 180 words | **82.1** | **100** | **0.911** | **95.0** | 50.0 | **75.0** |
+| **hybrid (RRF), 180 words — default** | **82.1** | **100** | 0.899 | 85.0 | **75.0** | **75.0** |
+| dense, 400 words | 75.0 | 96.4 | 0.849 | 75.0 | **75.0** | 50.0 |
+| hybrid, 400 words | 78.6 | 96.4 | 0.875 | 80.0 | **75.0** | **75.0** |
+| dense, multilingual MiniLM | 71.4 | 92.9 | 0.801 | 70.0 | **75.0** | 50.0 |
+| hybrid, multilingual MiniLM | 71.4 | **100** | 0.835 | 75.0 | 62.5 | **75.0** |
+
+<sub>BM25 uses light plural stemming ("medicines" → "medicine"), added after the first run; see observation 6.
+Before it, BM25 alone had Hit@1 89.3 / MRR 0.929 and the default hybrid MRR 0.893.</sub>
 
 **Answer quality** (35 questions, top-5 chunks, generator `qwen/qwen3.8-27b` on Groq):
 
@@ -197,9 +200,9 @@ Full auto-generated tables, including the five worst answers: [`results/RESULTS.
 | Key-fact accuracy, answerable | 82.1% | 82.1% | **92.9%** | 64.3% |
 | Key-fact accuracy, stressed / Hinglish | 37.5% | 37.5% | **75.0%** | 25.0% |
 | Citation hits an expected source | 96.0% | 96.0% | 96.4% | 96.0% |
-| Citation precision | 90.7% | 93.2% | 92.1% | 81.3% |
+| Citation precision | 90.7% | 94.0% | 94.6% | 81.3% |
 | Faithful — my manual review | – | – | **96.4% (27/28)** | – |
-| Faithful — LLM judge (`gpt-oss-20b`) | 100% | 96.0% | 92.9% | – |
+| Faithful — LLM judge (`gpt-oss-20b`) | 100% | 96.0% | 96.4% | – |
 | Overall accuracy, all 35 questions | 85.7% | 85.7% | **94.3%** | 60.0% |
 
 **Latency** (final config, measured separately with pauses so the free tier doesn't throttle):
@@ -208,25 +211,27 @@ retrieval p50 0.36 s, generation p50 0.92 s (max 1.1 s), **end-to-end p50 1.3 s*
 `RESULTS.md` is mostly Groq free-tier rate-limit waiting during the 210-call eval run, not model time.
 
 **How I scored faithfulness by hand:** I read all 35 final answers against their cited passages. One
-answer was unfaithful (q22, below). The LLM judge disagreed with me twice: it flagged q26 as unsupported,
-but the helpline number it quotes is in the cited passage, and it passed q22's identical answer in one
-run while failing it in another. So I report the judge, but I trust the manual review more.
+answer was unfaithful (q22, below). In the final run the LLM judge agrees (it flags only q22), but in an
+earlier run of the same configuration it flagged a correct answer (q26 — the helpline number it quotes
+is in the cited passage) and it passed q22 in one run while failing the identical text in another. So
+I report the judge, but I trust the manual review more.
 
 ### Observations (including where it fails)
 
 1. **BM25 and dense retrieval fail on different questions, which is why hybrid wins where it matters.**
-   BM25 alone had the best Hit@1 — perfect on factual and even Hinglish questions, because Hinglish
-   questions still carry English keywords ("hearing aid", "TDS", "life certificate"). But it failed on the
+   BM25 alone is the strongest on factual questions (95% Hit@1) and does well on Hinglish, because Hinglish
+   questions still carry English keywords ("hearing aid", "TDS", "life certificate"). But it fails on the
    most human questions with no keywords (*"who do i even call??"*, *"my brother took dad's house…"*).
    Dense retrieval is the reverse. Fusing them gave the only configurations with **100% Hit@5**, which is
    what the generator actually sees. Hybrid did not improve Hit@1 over dense, though: RRF with equal
    weights sometimes lets a mediocre dense hit outrank BM25's exact match (q02, q12).
 2. **The multilingual embedding model was worse, against my expectation.** I expected
-   `paraphrase-multilingual-MiniLM` to help with Hinglish, but it lost on every overall metric and did
-   not beat bge-small on Hinglish Hit@1. Romanised Hindi is neither English nor Devanagari, so a
+   `paraphrase-multilingual-MiniLM` to help with Hinglish, but it had the lowest Hit@1 and MRR of all
+   configurations and did not beat bge-small on Hinglish Hit@1. Romanised Hindi is neither English nor Devanagari, so a
    "multilingual" model has no special advantage; the English keywords mixed into the question matter more.
-3. **Bigger chunks hurt.** 400-word chunks dropped Hit@1 from 82% to 75%: larger chunks mix several
-   schemes, which dilutes the embedding, and give the generator more irrelevant text.
+3. **Bigger chunks hurt.** 400-word chunks lowered Hit@1 and MRR for both dense (82% → 75%) and hybrid:
+   larger chunks mix several schemes, which dilutes the embedding, and give the generator more
+   irrelevant text.
 4. **The refusal gate I designed made things worse, so I removed it for the LLM.** Best-chunk
    similarity of unanswerable test questions (0.56–0.70) overlaps with informal answerable ones
    (0.56–0.68), so no threshold separates them. With the gate on, all three false refusals were
@@ -250,6 +255,18 @@ run while failing it in another. So I report the judge, but I trust the manual r
      it can say about *how*. The corpus barely covers the application process.
    - Without an LLM (extractive), the failures are cruder: unanswerable questions get loosely related
      sentences (a Delhi-pension question gets Atal Pension Yojana rules).
+6. **A bug found by using the app, and a fix that isn't free.** Trying the dashboard, *"my age is 23, can
+   i get free medicine"* was refused, although the corpus covers the National Free Drugs Service
+   Initiative. Dense search ranked that passage 4th, but BM25 had no stemming ("medicine" ≠ "medicines")
+   and matched "age" to dozens of senior-citizen passages, so after fusion it fell to 12th. Light plural
+   stemming moved it to 1st and left the default hybrid unchanged on the test set (MRR 0.893 → 0.899),
+   but it **lowered BM25-alone Hit@1 from 89% to 82%** by blurring some exact-term matches. I kept it
+   because the default isn't hurt. Even then the question was still refused, which exposed a second
+   bug: the model wrote a correct, cited *partial* answer ("nothing specific for a 23-year-old; CGHS
+   beneficiaries get free medicines [2]; Jan Aushadhi Kendras sell affordable medicines [1]") and then
+   appended the refusal sentence, and my post-processing threw the whole answer away. Now a cited
+   answer keeps its content and only the contradictory sentence is dropped. None of the 105 evaluation
+   answers had this pattern, so no reported number changed.
 
 ---
 

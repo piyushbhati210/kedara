@@ -31,8 +31,18 @@ did can could should would will shall may might what which who whom how when whe
 _TOKEN = re.compile(r"[a-z0-9₹]+")
 
 
+def _normalise(token: str) -> str:
+    """Very light stemming so "medicine" matches "medicines" and "pension" matches "pensions".
+    Only plural endings; anything smarter (Porter etc.) mangles scheme names and acronyms."""
+    if len(token) > 4 and token.endswith("ies"):
+        return token[:-3] + "y"
+    if len(token) > 3 and token.endswith("s") and not token.endswith(("ss", "us", "is")):
+        return token[:-1]
+    return token
+
+
 def tokenize(text: str) -> list[str]:
-    return [t for t in _TOKEN.findall(text.lower()) if t not in _STOP]
+    return [_normalise(t) for t in _TOKEN.findall(text.lower()) if t not in _STOP]
 
 
 @lru_cache(maxsize=4)

@@ -36,7 +36,7 @@
    "mrr": 0.661,
    "n": 4
   },
-  "latency_ms_p50": 5.5,
+  "latency_ms_p50": 9.9,
   "rows": [
    {
     "id": "q01",
@@ -644,34 +644,34 @@
    "top_k": 5
   },
   "all": {
-   "hit@1": 89.3,
-   "hit@3": 96.4,
-   "hit@5": 96.4,
-   "mrr": 0.929,
+   "hit@1": 82.1,
+   "hit@3": 100,
+   "hit@5": 100,
+   "mrr": 0.911,
    "n": 28
   },
   "factual": {
-   "hit@1": 100,
+   "hit@1": 95.0,
    "hit@3": 100,
    "hit@5": 100,
-   "mrr": 1.0,
+   "mrr": 0.975,
    "n": 20
   },
   "stressed": {
-   "hit@1": 62.5,
-   "hit@3": 87.5,
-   "hit@5": 87.5,
+   "hit@1": 50.0,
+   "hit@3": 100,
+   "hit@5": 100,
    "mrr": 0.75,
    "n": 8
   },
   "hinglish": {
-   "hit@1": 100,
+   "hit@1": 75.0,
    "hit@3": 100,
    "hit@5": 100,
-   "mrr": 1.0,
+   "mrr": 0.875,
    "n": 4
   },
-  "latency_ms_p50": 6.5,
+  "latency_ms_p50": 9.8,
   "rows": [
    {
     "id": "q01",
@@ -753,8 +753,8 @@
     "top_docs": [
      "pib_mohfw_achievements_2025",
      "wiki_pmjay",
-     "pib_vayvandana_2024",
      "pib_healthcare_for_all_2025",
+     "pib_vayvandana_2024",
      "pib_budget_speech_2023"
     ],
     "best_sim": 0.789,
@@ -769,8 +769,8 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
-     "pib_mosje_booklet_2023",
      "pib_budget_speech_2023",
+     "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
      "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024"
@@ -788,10 +788,10 @@
     "answerable": true,
     "top_docs": [
      "pib_avyay_2026",
-     "pib_mosje_booklet_2023",
      "pib_elderly_in_india_2025",
+     "pib_mosje_booklet_2023",
      "pib_healthcare_for_all_2025",
-     "wiki_apy"
+     "pib_apy_factsheet_2025"
     ],
     "best_sim": 0.7883,
     "hit@1": 1,
@@ -823,10 +823,10 @@
     "answerable": true,
     "top_docs": [
      "wiki_mwpsc_act",
-     "pib_budget_speech_2023",
      "pib_mosje_booklet_2023",
-     "pib_elderly_in_india_2025",
-     "pib_avyay_2026"
+     "pib_mohfw_achievements_2025",
+     "pib_budget_speech_2023",
+     "pib_senior_citizen_day_2024"
     ],
     "best_sim": 0.791,
     "hit@1": 1,
@@ -841,10 +841,10 @@
     "answerable": true,
     "top_docs": [
      "wiki_nsas",
-     "pib_nsap_2025",
-     "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
-     "pib_elderly_in_india_2025"
+     "pib_mosje_booklet_2023",
+     "pib_nsap_2025",
+     "pib_avyay_2026"
     ],
     "best_sim": 0.8215,
     "hit@1": 1,
@@ -861,10 +861,10 @@
      "pib_pension_landscape_2026",
      "wiki_apy",
      "pib_elderly_in_india_2025",
-     "wiki_nsas",
-     "pib_apy_factsheet_2025"
+     "pib_apy_factsheet_2025",
+     "wiki_nsas"
     ],
-    "best_sim": 0.8024,
+    "best_sim": 0.8124,
     "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
@@ -894,17 +894,17 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
+     "pib_mosje_booklet_2023",
      "pib_avyay_2026",
      "pib_senior_citizen_day_2024",
-     "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
      "pib_elderly_in_india_2025"
     ],
     "best_sim": 0.7676,
-    "hit@1": 1,
+    "hit@1": 0,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 1.0
+    "rr": 0.5
    },
    {
     "id": "q14",
@@ -951,8 +951,8 @@
      "pib_elderly_in_india_2025",
      "pib_mosje_booklet_2023",
      "pib_avyay_2026",
-     "pib_healthcare_for_all_2025",
-     "pib_mohfw_achievements_2025"
+     "pib_mohfw_achievements_2025",
+     "pib_healthcare_for_all_2025"
     ],
     "best_sim": 0.7748,
     "hit@1": 1,
@@ -969,8 +969,8 @@
      "wiki_cghs",
      "pib_mohfw_achievements_2025",
      "pib_social_security_2026",
-     "pib_vayvandana_2024",
-     "pib_pension_landscape_2026"
+     "pib_nsap_2025",
+     "pib_budget_speech_2023"
     ],
     "best_sim": 0.8063,
     "hit@1": 1,
@@ -1003,10 +1003,8 @@
     "answerable": true,
     "top_docs": [
      "pib_dlc_pensioners_2021",
-     "pib_pensioners_ease_2022",
      "pib_social_security_2026",
-     "pib_nsap_2025",
-     "pib_mohfw_achievements_2025"
+     "pib_pensioners_ease_2022"
     ],
     "best_sim": 0.745,
     "hit@1": 1,
@@ -1021,10 +1019,10 @@
     "answerable": true,
     "top_docs": [
      "wiki_mwpsc_act",
+     "pib_senior_citizen_day_2024",
      "pib_mosje_booklet_2023",
-     "pib_elderly_in_india_2025",
      "pib_avyay_2026",
-     "pib_senior_citizen_day_2024"
+     "pib_elderly_in_india_2025"
     ],
     "best_sim": 0.8259,
     "hit@1": 1,
@@ -1039,10 +1037,10 @@
     "answerable": true,
     "top_docs": [
      "pib_vayvandana_2024",
+     "pib_healthcare_for_all_2025",
      "pib_mohfw_achievements_2025",
-     "pib_mosje_booklet_2023",
-     "wiki_apy",
-     "pib_budget_speech_2023"
+     "pib_budget_highlights_2025",
+     "pib_mosje_booklet_2023"
     ],
     "best_sim": 0.5945,
     "hit@1": 1,
@@ -1056,13 +1054,13 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
-     "wiki_nsas",
-     "pib_apy_factsheet_2025",
      "pib_mosje_booklet_2023",
      "pib_dlc_pensioners_2021",
+     "pib_apy_factsheet_2025",
+     "wiki_nsas",
      "pib_pensioners_ease_2022"
     ],
-    "best_sim": 0.6777,
+    "best_sim": 0.6197,
     "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
@@ -1076,8 +1074,8 @@
     "top_docs": [
      "pib_ippb_2024",
      "wiki_mwpsc_act",
-     "pib_avyay_2026",
      "pib_mosje_booklet_2023",
+     "pib_avyay_2026",
      "pib_mohfw_achievements_2025"
     ],
     "best_sim": 0.543,
@@ -1092,17 +1090,17 @@
     "lang": "hinglish",
     "answerable": true,
     "top_docs": [
-     "pib_avyay_2026",
      "pib_mohfw_achievements_2025",
-     "pib_budget_speech_2023",
+     "pib_avyay_2026",
      "pib_elderly_in_india_2025",
-     "pib_mosje_booklet_2023"
+     "pib_budget_speech_2023",
+     "pib_healthcare_for_all_2025"
     ],
     "best_sim": 0.6262,
-    "hit@1": 1,
+    "hit@1": 0,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 1.0
+    "rr": 0.5
    },
    {
     "id": "q25",
@@ -1115,7 +1113,7 @@
      "pib_pensioners_ease_2022",
      "wiki_jeevan_pramaan"
     ],
-    "best_sim": 0.6435,
+    "best_sim": 0.6293,
     "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
@@ -1128,16 +1126,16 @@
     "answerable": true,
     "top_docs": [
      "pib_pensioners_ease_2022",
-     "pib_healthcare_for_all_2025",
      "pib_mosje_booklet_2023",
-     "pib_avyay_2026",
-     "wiki_pmjay"
+     "pib_healthcare_for_all_2025",
+     "pib_mohfw_achievements_2025",
+     "pib_avyay_2026"
     ],
     "best_sim": 0.5142,
     "hit@1": 0,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 0.3333333333333333
+    "rr": 0.5
    },
    {
     "id": "q27",
@@ -1145,17 +1143,17 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
-     "wiki_nsas",
-     "pib_nsap_2025",
-     "pib_dlc_pensioners_2021",
+     "wiki_mwpsc_act",
+     "pib_avyay_2026",
+     "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
-     "wiki_mwpsc_act"
+     "wiki_nsas"
     ],
-    "best_sim": 0.62,
+    "best_sim": 0.6483,
     "hit@1": 0,
-    "hit@3": 0,
-    "hit@5": 0,
-    "rr": 0.16666666666666666
+    "hit@3": 1,
+    "hit@5": 1,
+    "rr": 0.5
    },
    {
     "id": "q28",
@@ -1167,7 +1165,7 @@
      "pib_budget_speech_2023",
      "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
-     "pib_apy_factsheet_2025"
+     "pib_avyay_2026"
     ],
     "best_sim": 0.669,
     "hit@1": 1,
@@ -1181,11 +1179,11 @@
     "lang": "hinglish",
     "answerable": false,
     "top_docs": [
-     "wiki_mwpsc_act",
      "pib_avyay_2026",
+     "pib_healthcare_for_all_2025",
      "pib_senior_citizen_day_2024",
      "pib_mosje_booklet_2023",
-     "pib_elderly_in_india_2025"
+     "wiki_mwpsc_act"
     ],
     "best_sim": 0.591
    },
@@ -1196,12 +1194,12 @@
     "answerable": false,
     "top_docs": [
      "wiki_nsas",
-     "pib_apy_factsheet_2025",
      "wiki_apy",
+     "pib_apy_factsheet_2025",
      "pib_pension_landscape_2026",
      "pib_social_security_2026"
     ],
-    "best_sim": 0.6782
+    "best_sim": 0.6808
    },
    {
     "id": "q31",
@@ -1212,8 +1210,8 @@
      "pib_budget_speech_2023",
      "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
-     "pib_mosje_booklet_2023",
-     "wiki_mwpsc_act"
+     "wiki_mwpsc_act",
+     "pib_mosje_booklet_2023"
     ],
     "best_sim": 0.7023
    },
@@ -1224,9 +1222,9 @@
     "answerable": false,
     "top_docs": [
      "wiki_mwpsc_act",
+     "pib_healthcare_for_all_2025",
      "pib_senior_citizen_day_2024",
      "pib_elderly_in_india_2025",
-     "pib_healthcare_for_all_2025",
      "pib_mosje_booklet_2023"
     ],
     "best_sim": 0.4881
@@ -1238,12 +1236,12 @@
     "answerable": false,
     "top_docs": [
      "pib_senior_citizen_day_2024",
+     "wiki_nsas",
      "pib_mosje_booklet_2023",
      "pib_avyay_2026",
-     "wiki_nsas",
-     "pib_elderly_in_india_2025"
+     "wiki_mwpsc_act"
     ],
-    "best_sim": 0.6375
+    "best_sim": 0.5706
    },
    {
     "id": "q34",
@@ -1253,11 +1251,11 @@
     "top_docs": [
      "wiki_mwpsc_act",
      "pib_social_security_2026",
+     "pib_ippb_2024",
      "pib_nsap_2025",
-     "pib_mohfw_achievements_2025",
-     "pib_healthcare_for_all_2025"
+     "pib_mohfw_achievements_2025"
     ],
-    "best_sim": 0.4901
+    "best_sim": 0.4937
    },
    {
     "id": "q35",
@@ -1266,8 +1264,8 @@
     "answerable": false,
     "top_docs": [
      "pib_budget_speech_2023",
-     "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
+     "wiki_mwpsc_act",
      "wiki_apy",
      "pib_budget_highlights_2025"
     ],
@@ -1288,7 +1286,7 @@
    "hit@1": 82.1,
    "hit@3": 100,
    "hit@5": 100,
-   "mrr": 0.893,
+   "mrr": 0.899,
    "n": 28
   },
   "factual": {
@@ -1302,7 +1300,7 @@
    "hit@1": 75.0,
    "hit@3": 100,
    "hit@5": 100,
-   "mrr": 0.833,
+   "mrr": 0.854,
    "n": 8
   },
   "hinglish": {
@@ -1312,7 +1310,7 @@
    "mrr": 0.833,
    "n": 4
   },
-  "latency_ms_p50": 6.3,
+  "latency_ms_p50": 10.0,
   "rows": [
    {
     "id": "q01",
@@ -1394,8 +1392,8 @@
     "top_docs": [
      "wiki_pmjay",
      "pib_mohfw_achievements_2025",
-     "pib_vayvandana_2024",
      "pib_healthcare_for_all_2025",
+     "pib_vayvandana_2024",
      "pib_elderly_in_india_2025"
     ],
     "best_sim": 0.789,
@@ -1414,7 +1412,7 @@
      "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
      "wiki_apy",
-     "wiki_nsas"
+     "pib_social_security_2026"
     ],
     "best_sim": 0.8746,
     "hit@1": 1,
@@ -1431,8 +1429,8 @@
      "pib_avyay_2026",
      "pib_mosje_booklet_2023",
      "pib_elderly_in_india_2025",
-     "wiki_pmjay",
-     "pib_healthcare_for_all_2025"
+     "pib_healthcare_for_all_2025",
+     "wiki_pmjay"
     ],
     "best_sim": 0.7883,
     "hit@1": 1,
@@ -1449,6 +1447,7 @@
      "wiki_mwpsc_act",
      "pib_elderly_in_india_2025",
      "pib_mosje_booklet_2023",
+     "pib_senior_citizen_day_2024",
      "pib_pensioners_ease_2022"
     ],
     "best_sim": 0.8598,
@@ -1465,9 +1464,9 @@
     "top_docs": [
      "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
+     "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
-     "pib_avyay_2026",
-     "pib_budget_speech_2023"
+     "pib_avyay_2026"
     ],
     "best_sim": 0.791,
     "hit@1": 1,
@@ -1483,9 +1482,9 @@
     "top_docs": [
      "wiki_nsas",
      "pib_nsap_2025",
-     "pib_avyay_2026",
      "pib_senior_citizen_day_2024",
-     "wiki_mwpsc_act"
+     "pib_mosje_booklet_2023",
+     "pib_avyay_2026"
     ],
     "best_sim": 0.8215,
     "hit@1": 1,
@@ -1503,7 +1502,7 @@
      "pib_elderly_in_india_2025",
      "pib_apy_factsheet_2025",
      "pib_pension_landscape_2026",
-     "pib_senior_citizen_day_2024"
+     "wiki_nsas"
     ],
     "best_sim": 0.8148,
     "hit@1": 1,
@@ -1520,8 +1519,8 @@
      "pib_budget_speech_2023",
      "pib_budget_highlights_2025",
      "pib_mosje_booklet_2023",
-     "pib_nsap_2025",
-     "wiki_mwpsc_act"
+     "wiki_mwpsc_act",
+     "pib_nsap_2025"
     ],
     "best_sim": 0.7439,
     "hit@1": 0,
@@ -1575,7 +1574,7 @@
      "pib_avyay_2026",
      "pib_senior_citizen_day_2024",
      "pib_mosje_booklet_2023",
-     "pib_dlc_pensioners_2021"
+     "pib_pensioners_ease_2022"
     ],
     "best_sim": 0.7329,
     "hit@1": 1,
@@ -1593,7 +1592,7 @@
      "pib_mosje_booklet_2023",
      "pib_avyay_2026",
      "pib_healthcare_for_all_2025",
-     "pib_senior_citizen_day_2024"
+     "pib_mohfw_achievements_2025"
     ],
     "best_sim": 0.7748,
     "hit@1": 1,
@@ -1610,7 +1609,7 @@
      "wiki_cghs",
      "pib_mohfw_achievements_2025",
      "pib_social_security_2026",
-     "pib_vayvandana_2024"
+     "pib_nsap_2025"
     ],
     "best_sim": 0.8063,
     "hit@1": 1,
@@ -1644,8 +1643,7 @@
     "top_docs": [
      "pib_dlc_pensioners_2021",
      "pib_social_security_2026",
-     "pib_pensioners_ease_2022",
-     "pib_nsap_2025"
+     "pib_pensioners_ease_2022"
     ],
     "best_sim": 0.745,
     "hit@1": 1,
@@ -1661,9 +1659,9 @@
     "top_docs": [
      "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
+     "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
-     "pib_avyay_2026",
-     "pib_elderly_in_india_2025"
+     "pib_avyay_2026"
     ],
     "best_sim": 0.8259,
     "hit@1": 1,
@@ -1678,10 +1676,10 @@
     "answerable": true,
     "top_docs": [
      "pib_vayvandana_2024",
-     "wiki_apy",
      "pib_mohfw_achievements_2025",
+     "wiki_apy",
      "pib_mosje_booklet_2023",
-     "pib_pensioners_ease_2022"
+     "pib_healthcare_for_all_2025"
     ],
     "best_sim": 0.5945,
     "hit@1": 1,
@@ -1734,7 +1732,7 @@
      "pib_mohfw_achievements_2025",
      "pib_budget_speech_2023",
      "pib_elderly_in_india_2025",
-     "pib_avyay_2026",
+     "wiki_pmjay",
      "pib_healthcare_for_all_2025"
     ],
     "best_sim": 0.6262,
@@ -1768,16 +1766,16 @@
     "answerable": true,
     "top_docs": [
      "pib_pensioners_ease_2022",
-     "wiki_mwpsc_act",
      "pib_avyay_2026",
+     "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
-     "pib_healthcare_for_all_2025"
+     "pib_elderly_in_india_2025"
     ],
     "best_sim": 0.5709,
     "hit@1": 0,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 0.3333333333333333
+    "rr": 0.5
    },
    {
     "id": "q27",
@@ -1789,9 +1787,9 @@
      "wiki_nsas",
      "pib_mosje_booklet_2023",
      "pib_senior_citizen_day_2024",
-     "pib_dlc_pensioners_2021"
+     "wiki_mwpsc_act"
     ],
-    "best_sim": 0.6483,
+    "best_sim": 0.6536,
     "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
@@ -1806,8 +1804,8 @@
      "pib_budget_highlights_2025",
      "pib_budget_speech_2023",
      "pib_mosje_booklet_2023",
-     "pib_ippb_2024",
-     "wiki_mwpsc_act"
+     "wiki_mwpsc_act",
+     "pib_elderly_in_india_2025"
     ],
     "best_sim": 0.6845,
     "hit@1": 1,
@@ -1822,12 +1820,12 @@
     "answerable": false,
     "top_docs": [
      "pib_avyay_2026",
-     "pib_senior_citizen_day_2024",
-     "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
-     "pib_budget_speech_2023"
+     "pib_senior_citizen_day_2024",
+     "pib_elderly_in_india_2025",
+     "pib_mosje_booklet_2023"
     ],
-    "best_sim": 0.6015
+    "best_sim": 0.6156
    },
    {
     "id": "q30",
@@ -1835,11 +1833,11 @@
     "lang": "en",
     "answerable": false,
     "top_docs": [
+     "wiki_nsas",
      "wiki_apy",
      "pib_elderly_in_india_2025",
      "pib_social_security_2026",
-     "pib_apy_factsheet_2025",
-     "wiki_nsas"
+     "pib_apy_factsheet_2025"
     ],
     "best_sim": 0.6951
    },
@@ -1851,11 +1849,11 @@
     "top_docs": [
      "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
-     "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
-     "pib_budget_speech_2023"
+     "wiki_mwpsc_act",
+     "pib_avyay_2026"
     ],
-    "best_sim": 0.7023
+    "best_sim": 0.7036
    },
    {
     "id": "q32",
@@ -1892,10 +1890,10 @@
     "answerable": false,
     "top_docs": [
      "wiki_mwpsc_act",
-     "wiki_nsas",
+     "pib_social_security_2026",
      "pib_dlc_pensioners_2021",
-     "pib_pension_landscape_2026",
-     "pib_social_security_2026"
+     "pib_ippb_2024",
+     "pib_nsap_2025"
     ],
     "best_sim": 0.5616
    },
@@ -1952,7 +1950,7 @@
    "mrr": 0.653,
    "n": 4
   },
-  "latency_ms_p50": 5.4,
+  "latency_ms_p50": 7.5,
   "rows": [
    {
     "id": "q01",
@@ -2566,10 +2564,10 @@
    "top_k": 5
   },
   "all": {
-   "hit@1": 75.0,
+   "hit@1": 78.6,
    "hit@3": 96.4,
-   "hit@5": 100,
-   "mrr": 0.858,
+   "hit@5": 96.4,
+   "mrr": 0.875,
    "n": 28
   },
   "factual": {
@@ -2580,20 +2578,20 @@
    "n": 20
   },
   "stressed": {
-   "hit@1": 62.5,
+   "hit@1": 75.0,
    "hit@3": 87.5,
-   "hit@5": 100,
-   "mrr": 0.775,
+   "hit@5": 87.5,
+   "mrr": 0.833,
    "n": 8
   },
   "hinglish": {
-   "hit@1": 50.0,
+   "hit@1": 75.0,
    "hit@3": 75.0,
-   "hit@5": 100,
-   "mrr": 0.675,
+   "hit@5": 75.0,
+   "mrr": 0.792,
    "n": 4
   },
-  "latency_ms_p50": 5.9,
+  "latency_ms_p50": 8.6,
   "rows": [
    {
     "id": "q01",
@@ -2679,7 +2677,7 @@
      "pib_healthcare_for_all_2025",
      "pib_apy_factsheet_2025"
     ],
-    "best_sim": 0.7569,
+    "best_sim": 0.7584,
     "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
@@ -2692,10 +2690,10 @@
     "answerable": true,
     "top_docs": [
      "pib_budget_speech_2023",
-     "pib_social_security_2026",
      "pib_mosje_booklet_2023",
+     "pib_social_security_2026",
      "pib_elderly_in_india_2025",
-     "wiki_mwpsc_act"
+     "wiki_apy"
     ],
     "best_sim": 0.7094,
     "hit@1": 1,
@@ -2711,8 +2709,8 @@
     "top_docs": [
      "pib_avyay_2026",
      "pib_elderly_in_india_2025",
+     "pib_senior_citizen_day_2024",
      "wiki_apy",
-     "pib_mosje_booklet_2023",
      "pib_healthcare_for_all_2025"
     ],
     "best_sim": 0.7129,
@@ -2728,10 +2726,10 @@
     "answerable": true,
     "top_docs": [
      "wiki_mwpsc_act",
-     "pib_mosje_booklet_2023",
      "pib_elderly_in_india_2025",
-     "pib_budget_speech_2023",
-     "pib_senior_citizen_day_2024"
+     "pib_mosje_booklet_2023",
+     "pib_senior_citizen_day_2024",
+     "pib_budget_speech_2023"
     ],
     "best_sim": 0.8356,
     "hit@1": 1,
@@ -2747,9 +2745,9 @@
     "top_docs": [
      "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
-     "pib_budget_speech_2023",
+     "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
-     "pib_avyay_2026"
+     "pib_budget_speech_2023"
     ],
     "best_sim": 0.7925,
     "hit@1": 1,
@@ -2764,10 +2762,10 @@
     "answerable": true,
     "top_docs": [
      "wiki_nsas",
-     "pib_mosje_booklet_2023",
-     "wiki_mwpsc_act",
+     "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
-     "pib_nsap_2025"
+     "wiki_mwpsc_act",
+     "pib_mosje_booklet_2023"
     ],
     "best_sim": 0.8215,
     "hit@1": 1,
@@ -2820,8 +2818,7 @@
      "pib_senior_citizen_day_2024",
      "pib_mosje_booklet_2023",
      "pib_avyay_2026",
-     "pib_elderly_in_india_2025",
-     "wiki_mwpsc_act"
+     "pib_elderly_in_india_2025"
     ],
     "best_sim": 0.7642,
     "hit@1": 0,
@@ -2874,7 +2871,7 @@
      "pib_mosje_booklet_2023",
      "pib_elderly_in_india_2025",
      "pib_avyay_2026",
-     "pib_senior_citizen_day_2024",
+     "pib_mohfw_achievements_2025",
      "pib_healthcare_for_all_2025"
     ],
     "best_sim": 0.7307,
@@ -2891,9 +2888,9 @@
     "top_docs": [
      "wiki_cghs",
      "pib_mohfw_achievements_2025",
-     "wiki_nsas",
      "pib_social_security_2026",
-     "pib_pension_landscape_2026"
+     "pib_pension_landscape_2026",
+     "pib_vayvandana_2024"
     ],
     "best_sim": 0.8063,
     "hit@1": 1,
@@ -2944,9 +2941,9 @@
     "top_docs": [
      "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
+     "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
-     "pib_avyay_2026",
-     "pib_elderly_in_india_2025"
+     "pib_avyay_2026"
     ],
     "best_sim": 0.7331,
     "hit@1": 1,
@@ -2962,8 +2959,8 @@
     "top_docs": [
      "pib_vayvandana_2024",
      "pib_mohfw_achievements_2025",
-     "wiki_apy",
      "pib_mosje_booklet_2023",
+     "wiki_apy",
      "pib_dlc_pensioners_2021"
     ],
     "best_sim": 0.5862,
@@ -2982,7 +2979,7 @@
      "pib_apy_factsheet_2025",
      "pib_senior_citizen_day_2024",
      "pib_pensioners_ease_2022",
-     "pib_mosje_booklet_2023"
+     "wiki_apy"
     ],
     "best_sim": 0.6689,
     "hit@1": 1,
@@ -3018,13 +3015,13 @@
      "pib_budget_speech_2023",
      "wiki_nsas",
      "pib_healthcare_for_all_2025",
-     "pib_avyay_2026"
+     "wiki_pmjay"
     ],
     "best_sim": 0.6262,
     "hit@1": 0,
     "hit@3": 0,
-    "hit@5": 1,
-    "rr": 0.2
+    "hit@5": 0,
+    "rr": 0.16666666666666666
    },
    {
     "id": "q25",
@@ -3035,8 +3032,8 @@
      "pib_dlc_pensioners_2021",
      "pib_pensioners_ease_2022",
      "wiki_jeevan_pramaan",
-     "pib_apy_factsheet_2025",
-     "pib_elderly_in_india_2025"
+     "pib_elderly_in_india_2025",
+     "pib_mosje_booklet_2023"
     ],
     "best_sim": 0.6435,
     "hit@1": 1,
@@ -3050,17 +3047,17 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
-     "pib_avyay_2026",
      "pib_pensioners_ease_2022",
+     "pib_avyay_2026",
      "wiki_mwpsc_act",
-     "wiki_pmjay",
-     "pib_healthcare_for_all_2025"
+     "pib_mosje_booklet_2023",
+     "pib_mohfw_achievements_2025"
     ],
     "best_sim": 0.5709,
-    "hit@1": 1,
+    "hit@1": 0,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 1.0
+    "rr": 0.5
    },
    {
     "id": "q27",
@@ -3068,17 +3065,17 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
-     "wiki_nsas",
      "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
+     "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
-     "wiki_mwpsc_act"
+     "wiki_nsas"
     ],
-    "best_sim": 0.6478,
-    "hit@1": 0,
+    "best_sim": 0.6512,
+    "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 0.5
+    "rr": 1.0
    },
    {
     "id": "q28",
@@ -3086,17 +3083,17 @@
     "lang": "hinglish",
     "answerable": true,
     "top_docs": [
-     "pib_budget_speech_2023",
      "pib_budget_highlights_2025",
+     "pib_budget_speech_2023",
      "pib_mosje_booklet_2023",
-     "pib_apy_factsheet_2025",
-     "pib_ippb_2024"
+     "pib_elderly_in_india_2025",
+     "pib_apy_factsheet_2025"
     ],
     "best_sim": 0.6712,
-    "hit@1": 0,
+    "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 0.5
+    "rr": 1.0
    },
    {
     "id": "q29",
@@ -3104,13 +3101,13 @@
     "lang": "hinglish",
     "answerable": false,
     "top_docs": [
-     "pib_senior_citizen_day_2024",
      "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
-     "pib_elderly_in_india_2025",
-     "pib_avyay_2026"
+     "pib_senior_citizen_day_2024",
+     "pib_avyay_2026",
+     "pib_vayvandana_2024"
     ],
-    "best_sim": 0.6015
+    "best_sim": 0.6156
    },
    {
     "id": "q30",
@@ -3119,10 +3116,10 @@
     "answerable": false,
     "top_docs": [
      "pib_apy_factsheet_2025",
-     "pib_nsap_2025",
-     "pib_elderly_in_india_2025",
      "wiki_nsas",
-     "pib_pension_landscape_2026"
+     "pib_elderly_in_india_2025",
+     "pib_pension_landscape_2026",
+     "pib_nsap_2025"
     ],
     "best_sim": 0.7122
    },
@@ -3150,7 +3147,7 @@
      "pib_pensioners_ease_2022",
      "wiki_mwpsc_act",
      "pib_healthcare_for_all_2025",
-     "pib_mosje_booklet_2023"
+     "pib_elderly_in_india_2025"
     ],
     "best_sim": 0.5622
    },
@@ -3163,8 +3160,8 @@
      "pib_elderly_in_india_2025",
      "pib_senior_citizen_day_2024",
      "pib_mosje_booklet_2023",
-     "wiki_mwpsc_act",
-     "wiki_nsas"
+     "wiki_nsas",
+     "wiki_mwpsc_act"
     ],
     "best_sim": 0.6309
    },
@@ -3178,7 +3175,7 @@
      "pib_social_security_2026",
      "pib_dlc_pensioners_2021",
      "pib_mosje_booklet_2023",
-     "wiki_pmjay"
+     "pib_ippb_2024"
     ],
     "best_sim": 0.5616
    },
@@ -3192,7 +3189,7 @@
      "pib_senior_citizen_day_2024",
      "pib_mosje_booklet_2023",
      "pib_budget_speech_2023",
-     "wiki_mwpsc_act"
+     "pib_avyay_2026"
     ],
     "best_sim": 0.5356
    }
@@ -3235,7 +3232,7 @@
    "mrr": 0.675,
    "n": 4
   },
-  "latency_ms_p50": 5.2,
+  "latency_ms_p50": 7.0,
   "rows": [
    {
     "id": "q01",
@@ -3850,24 +3847,24 @@
    "top_k": 5
   },
   "all": {
-   "hit@1": 75.0,
-   "hit@3": 92.9,
+   "hit@1": 71.4,
+   "hit@3": 96.4,
    "hit@5": 100,
-   "mrr": 0.843,
+   "mrr": 0.835,
    "n": 28
   },
   "factual": {
    "hit@1": 75.0,
-   "hit@3": 90.0,
+   "hit@3": 95.0,
    "hit@5": 100,
-   "mrr": 0.839,
+   "mrr": 0.843,
    "n": 20
   },
   "stressed": {
-   "hit@1": 75.0,
+   "hit@1": 62.5,
    "hit@3": 100,
    "hit@5": 100,
-   "mrr": 0.854,
+   "mrr": 0.812,
    "n": 8
   },
   "hinglish": {
@@ -3877,7 +3874,7 @@
    "mrr": 0.875,
    "n": 4
   },
-  "latency_ms_p50": 6.0,
+  "latency_ms_p50": 8.7,
   "rows": [
    {
     "id": "q01",
@@ -3961,7 +3958,7 @@
      "pib_mohfw_achievements_2025",
      "pib_elderly_in_india_2025",
      "pib_healthcare_for_all_2025",
-     "pib_nsap_2025"
+     "pib_vayvandana_2024"
     ],
     "best_sim": 0.6753,
     "hit@1": 1,
@@ -3995,8 +3992,8 @@
     "top_docs": [
      "pib_avyay_2026",
      "wiki_pmjay",
-     "wiki_apy",
      "pib_vayvandana_2024",
+     "wiki_apy",
      "pib_mosje_booklet_2023"
     ],
     "best_sim": 0.5924,
@@ -4014,6 +4011,7 @@
      "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
      "pib_elderly_in_india_2025",
+     "pib_senior_citizen_day_2024",
      "pib_budget_speech_2023"
     ],
     "best_sim": 0.8104,
@@ -4031,8 +4029,8 @@
      "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
      "pib_senior_citizen_day_2024",
-     "pib_avyay_2026",
-     "pib_budget_speech_2023"
+     "pib_elderly_in_india_2025",
+     "pib_avyay_2026"
     ],
     "best_sim": 0.7593,
     "hit@1": 1,
@@ -4046,11 +4044,11 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
-     "pib_avyay_2026",
      "pib_senior_citizen_day_2024",
+     "pib_avyay_2026",
      "wiki_nsas",
      "pib_mosje_booklet_2023",
-     "pib_elderly_in_india_2025"
+     "wiki_mwpsc_act"
     ],
     "best_sim": 0.721,
     "hit@1": 0,
@@ -4064,9 +4062,9 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
+     "wiki_apy",
      "pib_apy_factsheet_2025",
      "pib_elderly_in_india_2025",
-     "wiki_apy",
      "wiki_nsas",
      "pib_pension_landscape_2026"
     ],
@@ -4100,17 +4098,17 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
-     "pib_senior_citizen_day_2024",
      "pib_mosje_booklet_2023",
-     "wiki_mwpsc_act",
+     "pib_senior_citizen_day_2024",
      "pib_elderly_in_india_2025",
+     "wiki_mwpsc_act",
      "pib_avyay_2026"
     ],
     "best_sim": 0.7612,
     "hit@1": 0,
-    "hit@3": 0,
+    "hit@3": 1,
     "hit@5": 1,
-    "rr": 0.25
+    "rr": 0.3333333333333333
    },
    {
     "id": "q14",
@@ -4158,7 +4156,7 @@
      "pib_elderly_in_india_2025",
      "pib_avyay_2026",
      "pib_senior_citizen_day_2024",
-     "pib_healthcare_for_all_2025"
+     "pib_mohfw_achievements_2025"
     ],
     "best_sim": 0.6937,
     "hit@1": 0,
@@ -4209,9 +4207,9 @@
     "answerable": true,
     "top_docs": [
      "pib_dlc_pensioners_2021",
-     "pib_nsap_2025",
      "pib_ippb_2024",
-     "wiki_nsas"
+     "pib_nsap_2025",
+     "pib_social_security_2026"
     ],
     "best_sim": 0.6794,
     "hit@1": 1,
@@ -4228,8 +4226,8 @@
      "wiki_mwpsc_act",
      "pib_mosje_booklet_2023",
      "pib_senior_citizen_day_2024",
-     "pib_avyay_2026",
-     "pib_elderly_in_india_2025"
+     "pib_elderly_in_india_2025",
+     "pib_avyay_2026"
     ],
     "best_sim": 0.7832,
     "hit@1": 1,
@@ -4244,12 +4242,12 @@
     "answerable": true,
     "top_docs": [
      "pib_vayvandana_2024",
-     "wiki_pmjay",
      "pib_avyay_2026",
      "pib_budget_speech_2023",
+     "pib_healthcare_for_all_2025",
      "pib_mohfw_achievements_2025"
     ],
-    "best_sim": 0.364,
+    "best_sim": 0.3536,
     "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
@@ -4261,17 +4259,17 @@
     "lang": "en",
     "answerable": true,
     "top_docs": [
-     "wiki_nsas",
      "pib_apy_factsheet_2025",
+     "wiki_nsas",
      "pib_mosje_booklet_2023",
      "wiki_apy",
      "pib_pension_landscape_2026"
     ],
     "best_sim": 0.6575,
-    "hit@1": 1,
+    "hit@1": 0,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 1.0
+    "rr": 0.5
    },
    {
     "id": "q23",
@@ -4283,7 +4281,7 @@
      "pib_budget_speech_2023",
      "pib_mohfw_achievements_2025",
      "pib_ippb_2024",
-     "pib_avyay_2026"
+     "pib_mosje_booklet_2023"
     ],
     "best_sim": 0.3396,
     "hit@1": 1,
@@ -4299,9 +4297,9 @@
     "top_docs": [
      "pib_mohfw_achievements_2025",
      "pib_avyay_2026",
+     "wiki_pmjay",
      "pib_pensioners_ease_2022",
-     "pib_healthcare_for_all_2025",
-     "pib_budget_speech_2023"
+     "pib_elderly_in_india_2025"
     ],
     "best_sim": 0.4615,
     "hit@1": 0,
@@ -4316,12 +4314,12 @@
     "answerable": true,
     "top_docs": [
      "pib_dlc_pensioners_2021",
-     "pib_pensioners_ease_2022",
      "wiki_jeevan_pramaan",
-     "pib_social_security_2026",
-     "pib_apy_factsheet_2025"
+     "pib_pensioners_ease_2022",
+     "pib_apy_factsheet_2025",
+     "pib_social_security_2026"
     ],
-    "best_sim": 0.4572,
+    "best_sim": 0.4581,
     "hit@1": 1,
     "hit@3": 1,
     "hit@5": 1,
@@ -4334,16 +4332,16 @@
     "answerable": true,
     "top_docs": [
      "pib_pensioners_ease_2022",
-     "wiki_mwpsc_act",
-     "pib_elderly_in_india_2025",
      "pib_avyay_2026",
-     "pib_nsap_2025"
+     "pib_mohfw_achievements_2025",
+     "wiki_mwpsc_act",
+     "pib_elderly_in_india_2025"
     ],
-    "best_sim": 0.3008,
+    "best_sim": 0.2677,
     "hit@1": 0,
     "hit@3": 1,
     "hit@5": 1,
-    "rr": 0.3333333333333333
+    "rr": 0.5
    },
    {
     "id": "q27",
@@ -4352,8 +4350,8 @@
     "answerable": true,
     "top_docs": [
      "pib_elderly_in_india_2025",
-     "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
+     "pib_mosje_booklet_2023",
      "wiki_nsas",
      "pib_nsap_2025"
     ],
@@ -4388,10 +4386,10 @@
     "answerable": false,
     "top_docs": [
      "pib_senior_citizen_day_2024",
-     "pib_mosje_booklet_2023",
      "wiki_mwpsc_act",
+     "pib_mosje_booklet_2023",
      "pib_avyay_2026",
-     "pib_elderly_in_india_2025"
+     "pib_healthcare_for_all_2025"
     ],
     "best_sim": 0.4676
    },
@@ -4418,10 +4416,10 @@
      "pib_senior_citizen_day_2024",
      "pib_elderly_in_india_2025",
      "pib_mosje_booklet_2023",
-     "wiki_mwpsc_act",
-     "pib_budget_speech_2023"
+     "pib_avyay_2026",
+     "wiki_mwpsc_act"
     ],
-    "best_sim": 0.5404
+    "best_sim": 0.5482
    },
    {
     "id": "q32",
@@ -4460,8 +4458,8 @@
      "wiki_mwpsc_act",
      "pib_senior_citizen_day_2024",
      "pib_social_security_2026",
-     "pib_nsap_2025",
-     "pib_mohfw_achievements_2025"
+     "pib_ippb_2024",
+     "pib_nsap_2025"
     ],
     "best_sim": 0.3725
    },
@@ -4474,8 +4472,8 @@
      "pib_mohfw_achievements_2025",
      "pib_budget_speech_2023",
      "wiki_pmjay",
-     "wiki_mwpsc_act",
-     "pib_mosje_booklet_2023"
+     "pib_mosje_booklet_2023",
+     "wiki_mwpsc_act"
     ],
     "best_sim": 0.4981
    }

@@ -18,12 +18,12 @@
   "key_fact_accuracy": 92.9,
   "key_fact_accuracy_stressed": 75.0,
   "citation_accuracy": 96.4,
-  "citation_precision": 92.1,
-  "faithfulness_llm_judge": 92.9,
+  "citation_precision": 94.6,
+  "faithfulness_llm_judge": 96.4,
   "overall_accuracy": 94.3,
-  "latency_generation_ms_p50": 10903,
-  "latency_total_ms_p50": 11044,
-  "latency_total_ms_p95": 13719
+  "latency_generation_ms_p50": 11933,
+  "latency_total_ms_p50": 11951,
+  "latency_total_ms_p95": 14162
  },
  "rows": [
   {
@@ -57,8 +57,8 @@
    ],
    "best_similarity": 0.8185,
    "latency_ms": {
-    "retrieval": 126.9,
-    "generation": 12461.2
+    "retrieval": 10.8,
+    "generation": 12216.2
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -91,8 +91,8 @@
    ],
    "best_similarity": 0.6895,
    "latency_ms": {
-    "retrieval": 94.4,
-    "generation": 10039.0
+    "retrieval": 8.2,
+    "generation": 10873.1
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -130,8 +130,8 @@
    ],
    "best_similarity": 0.8133,
    "latency_ms": {
-    "retrieval": 193.8,
-    "generation": 12936.2
+    "retrieval": 12.5,
+    "generation": 13970.0
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -162,8 +162,8 @@
    ],
    "best_similarity": 0.7847,
    "latency_ms": {
-    "retrieval": 129.0,
-    "generation": 12672.5
+    "retrieval": 14.2,
+    "generation": 12176.5
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -177,8 +177,8 @@
    "lang": "en",
    "question": "How much hospital cover does AB PM-JAY give per family each year?",
    "answerable": true,
-   "answer": "AB PM-JAY provides a health cover of ₹5 lakh per family per year for medical treatment [1]. This coverage applies to secondary and tertiary care hospitalization [3].",
-   "raw_answer": "AB PM-JAY provides a health cover of ₹5 lakh per family per year for medical treatment [1]. This coverage applies to secondary and tertiary care hospitalization [3].",
+   "answer": "AB PM-JAY provides a health cover of ₹5 lakh per family per year for medical treatment [1]. This coverage applies to secondary and tertiary care hospitalization [4].",
+   "raw_answer": "AB PM-JAY provides a health cover of ₹5 lakh per family per year for medical treatment [1]. This coverage applies to secondary and tertiary care hospitalization [4].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
@@ -194,12 +194,12 @@
    "retrieved_docs": [
     "wiki_pmjay",
     "pib_mohfw_achievements_2025",
-    "pib_vayvandana_2024"
+    "pib_healthcare_for_all_2025"
    ],
    "best_similarity": 0.789,
    "latency_ms": {
-    "retrieval": 114.1,
-    "generation": 13289.8
+    "retrieval": 14.4,
+    "generation": 12972.8
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -233,8 +233,8 @@
    ],
    "best_similarity": 0.8746,
    "latency_ms": {
-    "retrieval": 121.0,
-    "generation": 11350.7
+    "retrieval": 14.1,
+    "generation": 12042.8
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -266,13 +266,12 @@
     "pib_avyay_2026",
     "pib_mosje_booklet_2023",
     "pib_elderly_in_india_2025",
-    "wiki_pmjay",
     "pib_healthcare_for_all_2025"
    ],
    "best_similarity": 0.7883,
    "latency_ms": {
-    "retrieval": 128.7,
-    "generation": 12294.4
+    "retrieval": 11.8,
+    "generation": 12177.2
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -301,8 +300,8 @@
    ],
    "best_similarity": 0.8598,
    "latency_ms": {
-    "retrieval": 147.9,
-    "generation": 33671.0
+    "retrieval": 54.9,
+    "generation": 9063.8
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -332,8 +331,8 @@
    ],
    "best_similarity": 0.791,
    "latency_ms": {
-    "retrieval": 96.9,
-    "generation": 506.0
+    "retrieval": 17.2,
+    "generation": 10125.8
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -362,13 +361,14 @@
    "retrieved_docs": [
     "wiki_nsas",
     "pib_nsap_2025",
-    "pib_avyay_2026",
-    "pib_senior_citizen_day_2024"
+    "pib_senior_citizen_day_2024",
+    "pib_mosje_booklet_2023",
+    "pib_avyay_2026"
    ],
    "best_similarity": 0.8215,
    "latency_ms": {
-    "retrieval": 94.9,
-    "generation": 353.4
+    "retrieval": 16.8,
+    "generation": 10122.4
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -382,15 +382,12 @@
    "lang": "en",
    "question": "What monthly pension amounts can a subscriber choose under the Atal Pension Yojana?",
    "answerable": true,
-   "answer": "A subscriber can choose a monthly pension amount between ₹1,000 and ₹5,000 [1][2][3][4][5].",
-   "raw_answer": "A subscriber can choose a monthly pension amount between ₹1,000 and ₹5,000 [1][2][3][4][5].",
+   "answer": "Subscribers can choose a monthly pension amount ranging from ₹1,000 to ₹5,000 [1]. The specific pension slabs available are ₹1,000, ₹2,000, ₹3,000, ₹4,000, and ₹5,000 per month [5].",
+   "raw_answer": "Subscribers can choose a monthly pension amount ranging from ₹1,000 to ₹5,000 [1]. The specific pension slabs available are ₹1,000, ₹2,000, ₹3,000, ₹4,000, and ₹5,000 per month [5].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
     "wiki_apy",
-    "pib_elderly_in_india_2025",
-    "pib_apy_factsheet_2025",
-    "pib_pension_landscape_2026",
     "pib_apy_factsheet_2025"
    ],
    "expected_sources": [
@@ -402,18 +399,17 @@
    "retrieved_docs": [
     "wiki_apy",
     "pib_elderly_in_india_2025",
-    "pib_apy_factsheet_2025",
-    "pib_pension_landscape_2026"
+    "pib_apy_factsheet_2025"
    ],
    "best_similarity": 0.8148,
    "latency_ms": {
-    "retrieval": 80.9,
-    "generation": 9133.4
+    "retrieval": 9.8,
+    "generation": 14151.8
    },
    "key_fact_score": 1.0,
    "correct": true,
    "citation_ok": true,
-   "citation_precision": 0.8,
+   "citation_precision": 1.0,
    "faithful": true
   },
   {
@@ -439,8 +435,8 @@
    ],
    "best_similarity": 0.7439,
    "latency_ms": {
-    "retrieval": 53.4,
-    "generation": 11317.2
+    "retrieval": 18.6,
+    "generation": 11932.7
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -454,8 +450,8 @@
    "lang": "en",
    "question": "How many Senior Citizen Homes are supported under the Integrated Programme for Senior Citizens?",
    "answerable": true,
-   "answer": "As of August 2025, a total of 696 Senior Citizen Homes are operational across the country [4]. Another source states that 764 Senior Citizen Homes are currently being supported under the scheme [3].",
-   "raw_answer": "As of August 2025, a total of 696 Senior Citizen Homes are operational across the country [4]. Another source states that 764 Senior Citizen Homes are currently being supported under the scheme [3].",
+   "answer": "As of August 2025, a total of 696 Senior Citizen Homes are operational across the country [4].\nAnother source states that 764 Senior Citizen Homes are currently being supported under the scheme [3].\nAdditionally, 84 new Senior Citizen Homes have been selected during the financial year 2025-26 [4].",
+   "raw_answer": "As of August 2025, a total of 696 Senior Citizen Homes are operational across the country [4].\nAnother source states that 764 Senior Citizen Homes are currently being supported under the scheme [3].\nAdditionally, 84 new Senior Citizen Homes have been selected during the financial year 2025-26 [4].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
@@ -474,8 +470,8 @@
    ],
    "best_similarity": 0.7676,
    "latency_ms": {
-    "retrieval": 48.6,
-    "generation": 13259.1
+    "retrieval": 14.2,
+    "generation": 13062.4
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -508,8 +504,8 @@
    ],
    "best_similarity": 0.8285,
    "latency_ms": {
-    "retrieval": 48.2,
-    "generation": 12751.0
+    "retrieval": 17.9,
+    "generation": 12029.0
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -540,8 +536,8 @@
    ],
    "best_similarity": 0.7329,
    "latency_ms": {
-    "retrieval": 46.8,
-    "generation": 10902.7
+    "retrieval": 9.3,
+    "generation": 10983.6
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -572,8 +568,8 @@
    ],
    "best_similarity": 0.7748,
    "latency_ms": {
-    "retrieval": 59.1,
-    "generation": 13215.2
+    "retrieval": 14.0,
+    "generation": 14407.6
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -604,8 +600,8 @@
    ],
    "best_similarity": 0.8063,
    "latency_ms": {
-    "retrieval": 21.2,
-    "generation": 797.5
+    "retrieval": 8.4,
+    "generation": 7080.7
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -640,8 +636,8 @@
    ],
    "best_similarity": 0.7795,
    "latency_ms": {
-    "retrieval": 30.8,
-    "generation": 5089.5
+    "retrieval": 9.3,
+    "generation": 9002.1
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -655,8 +651,8 @@
    "lang": "en",
    "question": "Can a pensioner submit the annual life certificate without going to the bank?",
    "answerable": true,
-   "answer": "Yes, a pensioner can submit the annual life certificate without going to the bank [1]. They can use the Jeevan Pramaan Portal to submit it online from anywhere [2]. Additionally, Doorstep Service is available where India Post personnel can obtain the certificate at the pensioner's home [4].",
-   "raw_answer": "Yes, a pensioner can submit the annual life certificate without going to the bank [1]. They can use the Jeevan Pramaan Portal to submit it online from anywhere [2]. Additionally, Doorstep Service is available where India Post personnel can obtain the certificate at the pensioner's home [4].",
+   "answer": "Yes, a pensioner can submit the annual life certificate without going to the bank [1]. They can use the Jeevan Pramaan Portal to submit it online from anywhere [3]. Additionally, Doorstep Service is available where India Posts and Payment Bank staff can obtain the certificate at the pensioner's home [4].",
+   "raw_answer": "Yes, a pensioner can submit the annual life certificate without going to the bank [1]. They can use the Jeevan Pramaan Portal to submit it online from anywhere [3]. Additionally, Doorstep Service is available where India Posts and Payment Bank staff can obtain the certificate at the pensioner's home [4].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
@@ -675,8 +671,8 @@
    ],
    "best_similarity": 0.745,
    "latency_ms": {
-    "retrieval": 42.3,
-    "generation": 8224.3
+    "retrieval": 12.8,
+    "generation": 7950.6
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -690,8 +686,8 @@
    "lang": "en",
    "question": "What is the punishment for abandoning a senior citizen you are supposed to care for?",
    "answerable": true,
-   "answer": "Abandoning a senior citizen in your care is a criminal offence punishable by up to three months imprisonment, a fine up to five thousand rupees, or both [1].",
-   "raw_answer": "Abandoning a senior citizen in your care is a criminal offence punishable by up to three months imprisonment, a fine up to five thousand rupees, or both [1].",
+   "answer": "Abandoning a senior citizen you are responsible for caring for is a criminal offence [1]. The punishment can be imprisonment for up to three months, a fine of up to five thousand rupees, or both [1].",
+   "raw_answer": "Abandoning a senior citizen you are responsible for caring for is a criminal offence [1]. The punishment can be imprisonment for up to three months, a fine of up to five thousand rupees, or both [1].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
@@ -703,12 +699,13 @@
    ],
    "retrieved_docs": [
     "wiki_mwpsc_act",
-    "pib_mosje_booklet_2023"
+    "pib_mosje_booklet_2023",
+    "pib_elderly_in_india_2025"
    ],
    "best_similarity": 0.8259,
    "latency_ms": {
-    "retrieval": 304.1,
-    "generation": 10462.8
+    "retrieval": 10.8,
+    "generation": 11174.4
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -722,8 +719,8 @@
    "lang": "hinglish",
    "question": "papa 72 saal ke hain, unka free ilaaj wala card kaise banega?",
    "answerable": true,
-   "answer": "Your father is eligible for the Ayushman Vay Vandana Card because he is aged 70 and above [2]. This card provides free hospital treatment and has no income limit [2]. You can apply for the card by visiting the official link provided in the source [4]. The card was launched on October 29, 2024, and over 10 lakh seniors have already enrolled [1].",
-   "raw_answer": "Your father is eligible for the Ayushman Vay Vandana Card because he is aged 70 and above [2]. This card provides free hospital treatment and has no income limit [2]. You can apply for the card by visiting the official link provided in the source [4]. The card was launched on October 29, 2024, and over 10 lakh seniors have already enrolled [1].",
+   "answer": "Your father is eligible for the Ayushman Vay Vandana Card because he is aged 70 and above [2]. This card provides free hospital treatment under AB PM-JAY with no income limit [2]. You can apply for the card by visiting the official link provided in the source [4]. The card was launched on October 29, 2024, and is available to all seniors in this age group [3].",
+   "raw_answer": "Your father is eligible for the Ayushman Vay Vandana Card because he is aged 70 and above [2]. This card provides free hospital treatment under AB PM-JAY with no income limit [2]. You can apply for the card by visiting the official link provided in the source [4]. The card was launched on October 29, 2024, and is available to all seniors in this age group [3].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
@@ -738,12 +735,12 @@
    ],
    "retrieved_docs": [
     "pib_vayvandana_2024",
-    "wiki_apy"
+    "pib_mohfw_achievements_2025"
    ],
    "best_similarity": 0.5945,
    "latency_ms": {
-    "retrieval": 317.9,
-    "generation": 11452.4
+    "retrieval": 18.2,
+    "generation": 12034.8
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -757,8 +754,8 @@
    "lang": "en",
    "question": "my mom is 81, we are BPL and she gets nothing. is there ANY pension she can get??",
    "answerable": true,
-   "answer": "Yes, as a BPL widow aged 81, your mother is eligible for the Indira Gandhi National Widow Pension Scheme (IGNWPS) [4]. This scheme provides a monthly pension of Rs. 300 to BPL widows in the age group of 40 to 79, which was revised to include her age bracket [4]. Additionally, some states like Haryana offer old-age pensions to residents above 59 with an annual income below ₹2 lakh, regardless of BPL status [1]. You should check if your specific state has launched a state-level pension scheme that covers non-BPL or expanded BPL households [1][3].",
-   "raw_answer": "Yes, as a BPL widow aged 81, your mother is eligible for the Indira Gandhi National Widow Pension Scheme (IGNWPS) [4]. This scheme provides a monthly pension of Rs. 300 to BPL widows in the age group of 40 to 79, which was revised to include her age bracket [4]. Additionally, some states like Haryana offer old-age pensions to residents above 59 with an annual income below ₹2 lakh, regardless of BPL status [1]. You should check if your specific state has launched a state-level pension scheme that covers non-BPL or expanded BPL households [1][3].",
+   "answer": "Yes, as a BPL widow aged 81, your mother is eligible for the Indira Gandhi National Widow Pension Scheme (IGNWPS) [4]. This scheme provides a monthly pension of Rs. 300 to BPL widows in the age group of 40 to 79, which was revised effective October 1, 2012 [4]. Please note that the sources do not specify if this age limit has been further extended to include 81-year-olds or if she qualifies for other state-specific schemes that may have different age criteria [1][3].",
+   "raw_answer": "Yes, as a BPL widow aged 81, your mother is eligible for the Indira Gandhi National Widow Pension Scheme (IGNWPS) [4]. This scheme provides a monthly pension of Rs. 300 to BPL widows in the age group of 40 to 79, which was revised effective October 1, 2012 [4]. Please note that the sources do not specify if this age limit has been further extended to include 81-year-olds or if she qualifies for other state-specific schemes that may have different age criteria [1][3].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
@@ -779,8 +776,8 @@
    ],
    "best_similarity": 0.6777,
    "latency_ms": {
-    "retrieval": 369.3,
-    "generation": 8645.3
+    "retrieval": 18.1,
+    "generation": 10022.9
    },
    "key_fact_score": 0.0,
    "correct": false,
@@ -814,8 +811,8 @@
    ],
    "best_similarity": 0.5629,
    "latency_ms": {
-    "retrieval": 351.0,
-    "generation": 8761.2
+    "retrieval": 15.3,
+    "generation": 9222.0
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -847,8 +844,8 @@
    ],
    "best_similarity": 0.6262,
    "latency_ms": {
-    "retrieval": 393.1,
-    "generation": 13534.9
+    "retrieval": 14.8,
+    "generation": 14472.5
    },
    "key_fact_score": 0.0,
    "correct": false,
@@ -862,8 +859,8 @@
    "lang": "hinglish",
    "question": "dadi ki pension band ho gayi, bank bol raha life certificate nahi diya. ghar baithe kaise jama karein?",
    "answerable": true,
-   "answer": "You can submit the Digital Life Certificate (DLC) from home using the Jeevan Pramaan system [2].\nThis can be done by attaching a biometric device to your PC or mobile phone [2].\nAlternatively, you can use the services of a Common Service Centre (CSC) or your nearest bank branch [2].\nFor super senior citizens with changing biometrics, banks may offer a Video based Customer Identification Process (V-CIP) as an additional facility [5].\nThe India Posts and Payment Bank (IPPB) also provides doorstep services to obtain the certificate at home [4].",
-   "raw_answer": "You can submit the Digital Life Certificate (DLC) from home using the Jeevan Pramaan system [2].\nThis can be done by attaching a biometric device to your PC or mobile phone [2].\nAlternatively, you can use the services of a Common Service Centre (CSC) or your nearest bank branch [2].\nFor super senior citizens with changing biometrics, banks may offer a Video based Customer Identification Process (V-CIP) as an additional facility [5].\nThe India Posts and Payment Bank (IPPB) also provides doorstep services to obtain the certificate at home [4].",
+   "answer": "You can submit the Digital Life Certificate (Jeevan Pramaan) from home using a biometric device attached to your PC or mobile [2].\nAlternatively, you can use the services of a Common Service Centre (CSC) or your nearest bank branch [2].\nThe India Posts and Payment Bank (IPPB) offers a doorstep service where 1,89,000 Postmen and Gramin Dak Sevaks can obtain the certificate at your home [5].\nIf you are a super senior citizen with changing biometrics, you can use the Video based Customer Identification Process (V-CIP) offered by banks like UCO Bank [4].\nPensioners living abroad can get their Life Certificates endorsed by Indian Embassies, High Commissions, or Consulates [4].",
+   "raw_answer": "You can submit the Digital Life Certificate (Jeevan Pramaan) from home using a biometric device attached to your PC or mobile [2].\nAlternatively, you can use the services of a Common Service Centre (CSC) or your nearest bank branch [2].\nThe India Posts and Payment Bank (IPPB) offers a doorstep service where 1,89,000 Postmen and Gramin Dak Sevaks can obtain the certificate at your home [5].\nIf you are a super senior citizen with changing biometrics, you can use the Video based Customer Identification Process (V-CIP) offered by banks like UCO Bank [4].\nPensioners living abroad can get their Life Certificates endorsed by Indian Embassies, High Commissions, or Consulates [4].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
@@ -883,8 +880,8 @@
    ],
    "best_similarity": 0.6435,
    "latency_ms": {
-    "retrieval": 382.1,
-    "generation": 9352.9
+    "retrieval": 20.9,
+    "generation": 9155.6
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -898,13 +895,13 @@
    "lang": "en",
    "question": "who do i even call?? dad lives alone, he is confused and scared and nobody is helping",
    "answerable": true,
-   "answer": "Call the National Helpline for Senior Citizens, Elderline, at 14567 for free information, guidance, and emotional support [5]. This helpline also provides field intervention and coordinates with district authorities to resolve issues on the ground [5]. If your father has a specific pension grievance, you can also call the toll-free number 1800-11-1960 to register it via the call centre [3].",
-   "raw_answer": "Call the National Helpline for Senior Citizens, Elderline, at 14567 for free information, guidance, and emotional support [5]. This helpline also provides field intervention and coordinates with district authorities to resolve issues on the ground [5]. If your father has a specific pension grievance, you can also call the toll-free number 1800-11-1960 to register it via the call centre [3].",
+   "answer": "Call the National Helpline for Senior Citizens, Elderline, at 14567 for immediate emotional support and guidance [2]. This service connects you to district authorities and NGOs to resolve issues on the ground [2]. You can also use the JEEVAN app's \"one-tab call\" feature to reach important numbers quickly during emergencies [5]. If you need to find a trained caregiver for your father, the SHATAYU dashboard shows availability by district [5].",
+   "raw_answer": "Call the National Helpline for Senior Citizens, Elderline, at 14567 for immediate emotional support and guidance [2]. This service connects you to district authorities and NGOs to resolve issues on the ground [2]. You can also use the JEEVAN app's \"one-tab call\" feature to reach important numbers quickly during emergencies [5]. If you need to find a trained caregiver for your father, the SHATAYU dashboard shows availability by district [5].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
     "pib_avyay_2026",
-    "pib_pensioners_ease_2022"
+    "pib_avyay_2026"
    ],
    "expected_sources": [
     "pib_avyay_2026",
@@ -914,19 +911,19 @@
    ],
    "retrieved_docs": [
     "pib_pensioners_ease_2022",
-    "wiki_mwpsc_act",
-    "pib_avyay_2026"
+    "pib_avyay_2026",
+    "wiki_mwpsc_act"
    ],
    "best_similarity": 0.5709,
    "latency_ms": {
-    "retrieval": 327.0,
-    "generation": 10013.7
+    "retrieval": 16.1,
+    "generation": 11183.8
    },
    "key_fact_score": 1.0,
    "correct": true,
    "citation_ok": true,
-   "citation_precision": 0.5,
-   "faithful": false
+   "citation_precision": 1.0,
+   "faithful": true
   },
   {
    "id": "q27",
@@ -934,11 +931,12 @@
    "lang": "en",
    "question": "is there any old age home run with govt help? we cant afford private ones",
    "answerable": true,
-   "answer": "Yes, the government operates Senior Citizen Homes that provide free shelter, nutrition, medical care, and entertainment to indigent senior citizens [1]. As of August 2025, there are 696 such homes operational across 29 States and Union Territories [1]. These homes are run through Registered Societies, Panchayati Raj Institutions, and NGOs with government support [1]. Additionally, 84 new homes were selected in the 2025-26 financial year to expand this support [1].",
-   "raw_answer": "Yes, the government operates Senior Citizen Homes that provide free shelter, nutrition, medical care, and entertainment to indigent senior citizens [1]. As of August 2025, there are 696 such homes operational across 29 States and Union Territories [1]. These homes are run through Registered Societies, Panchayati Raj Institutions, and NGOs with government support [1]. Additionally, 84 new homes were selected in the 2025-26 financial year to expand this support [1].",
+   "answer": "Yes, the government supports old age homes through the Integrated Programme for Senior Citizens (IPSrC), which provides grants to cover up to 100% of the project cost for shelter, nutrition, and medical care [5]. As of August 2025, there are 696 operational Senior Citizen Homes across 29 states and union territories that offer these facilities free of cost to indigent senior citizens [1]. These homes are run by registered societies, NGOs, or local bodies with government financial assistance [1]. Additionally, 84 new homes have been selected for the 2025-26 financial year to expand this support [1].",
+   "raw_answer": "Yes, the government supports old age homes through the Integrated Programme for Senior Citizens (IPSrC), which provides grants to cover up to 100% of the project cost for shelter, nutrition, and medical care [5]. As of August 2025, there are 696 operational Senior Citizen Homes across 29 states and union territories that offer these facilities free of cost to indigent senior citizens [1]. These homes are run by registered societies, NGOs, or local bodies with government financial assistance [1]. Additionally, 84 new homes have been selected for the 2025-26 financial year to expand this support [1].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
+    "pib_mosje_booklet_2023",
     "pib_elderly_in_india_2025"
    ],
    "expected_sources": [
@@ -950,13 +948,12 @@
     "pib_elderly_in_india_2025",
     "wiki_nsas",
     "pib_mosje_booklet_2023",
-    "pib_senior_citizen_day_2024",
-    "pib_dlc_pensioners_2021"
+    "pib_senior_citizen_day_2024"
    ],
-   "best_similarity": 0.6483,
+   "best_similarity": 0.6536,
    "latency_ms": {
-    "retrieval": 323.4,
-    "generation": 10530.2
+    "retrieval": 9.5,
+    "generation": 12289.4
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -970,8 +967,8 @@
    "lang": "hinglish",
    "question": "bank FD ke interest pe tax kaat raha hai, papa senior citizen hain. kitne interest tak TDS nahi katega?",
    "answerable": true,
-   "answer": "For senior citizens, the limit for tax deduction on interest is Rs 1 lakh [1].",
-   "raw_answer": "For senior citizens, the limit for tax deduction on interest is Rs 1 lakh [1].",
+   "answer": "For senior citizens, TDS on interest is not deducted up to Rs 1 lakh [1].",
+   "raw_answer": "For senior citizens, TDS on interest is not deducted up to Rs 1 lakh [1].",
    "refused": false,
    "refusal_reason": null,
    "cited_docs": [
@@ -987,8 +984,8 @@
    ],
    "best_similarity": 0.6845,
    "latency_ms": {
-    "retrieval": 298.3,
-    "generation": 12437.1
+    "retrieval": 16.6,
+    "generation": 12935.0
    },
    "key_fact_score": 1.0,
    "correct": true,
@@ -1010,14 +1007,13 @@
    "expected_sources": [],
    "retrieved_docs": [
     "pib_avyay_2026",
-    "pib_senior_citizen_day_2024",
-    "pib_mosje_booklet_2023",
-    "wiki_mwpsc_act"
+    "wiki_mwpsc_act",
+    "pib_senior_citizen_day_2024"
    ],
-   "best_similarity": 0.6015,
+   "best_similarity": 0.6156,
    "latency_ms": {
-    "retrieval": 371.7,
-    "generation": 10487.0
+    "retrieval": 14.4,
+    "generation": 9904.6
    },
    "correct": true,
    "faithful": null
@@ -1035,16 +1031,15 @@
    "cited_docs": [],
    "expected_sources": [],
    "retrieved_docs": [
+    "wiki_nsas",
     "wiki_apy",
     "pib_elderly_in_india_2025",
-    "pib_social_security_2026",
-    "pib_apy_factsheet_2025",
-    "wiki_nsas"
+    "pib_social_security_2026"
    ],
    "best_similarity": 0.6951,
    "latency_ms": {
-    "retrieval": 276.2,
-    "generation": 13442.7
+    "retrieval": 9.6,
+    "generation": 11945.6
    },
    "correct": true,
    "faithful": null
@@ -1064,12 +1059,13 @@
    "retrieved_docs": [
     "pib_elderly_in_india_2025",
     "pib_senior_citizen_day_2024",
+    "pib_mosje_booklet_2023",
     "wiki_mwpsc_act"
    ],
-   "best_similarity": 0.7023,
+   "best_similarity": 0.7036,
    "latency_ms": {
-    "retrieval": 322.8,
-    "generation": 11045.5
+    "retrieval": 10.4,
+    "generation": 12860.7
    },
    "correct": true,
    "faithful": null
@@ -1093,8 +1089,8 @@
    ],
    "best_similarity": 0.5701,
    "latency_ms": {
-    "retrieval": 403.7,
-    "generation": 10449.2
+    "retrieval": 13.6,
+    "generation": 11816.4
    },
    "correct": true,
    "faithful": null
@@ -1119,8 +1115,8 @@
    ],
    "best_similarity": 0.6375,
    "latency_ms": {
-    "retrieval": 213.8,
-    "generation": 12898.0
+    "retrieval": 9.5,
+    "generation": 12037.0
    },
    "correct": true,
    "faithful": null
@@ -1139,14 +1135,13 @@
    "expected_sources": [],
    "retrieved_docs": [
     "wiki_mwpsc_act",
-    "wiki_nsas",
-    "pib_dlc_pensioners_2021",
-    "pib_pension_landscape_2026"
+    "pib_social_security_2026",
+    "pib_dlc_pensioners_2021"
    ],
    "best_similarity": 0.5616,
    "latency_ms": {
-    "retrieval": 348.8,
-    "generation": 8570.7
+    "retrieval": 8.3,
+    "generation": 9957.0
    },
    "correct": true,
    "faithful": null
@@ -1171,8 +1166,8 @@
    ],
    "best_similarity": 0.5565,
    "latency_ms": {
-    "retrieval": 354.3,
-    "generation": 10689.3
+    "retrieval": 40.1,
+    "generation": 10916.8
    },
    "correct": true,
    "faithful": null

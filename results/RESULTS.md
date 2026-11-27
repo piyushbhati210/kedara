@@ -4,13 +4,13 @@
 
 | config | mode | chunk | embedding | Hit@1 | Hit@3 | Hit@5 | MRR | Hit@5 stressed | Hit@5 Hinglish | p50 ms |
 |---|---|---|---|---|---|---|---|---|---|---|
-| dense_c180 | dense | 180 | bge-small-en-v1.5 | 82.1 | 96.4 | 96.4 | 0.892 | 87.5 | 75.0 | 5.5 |
-| bm25_c180 | bm25 | 180 | bge-small-en-v1.5 | 89.3 | 96.4 | 96.4 | 0.929 | 87.5 | 100 | 6.5 |
-| hybrid_c180 | hybrid | 180 | bge-small-en-v1.5 | 82.1 | 100 | 100 | 0.893 | 100 | 100 | 6.3 |
-| dense_c400 | dense | 400 | bge-small-en-v1.5 | 75.0 | 96.4 | 96.4 | 0.849 | 87.5 | 75.0 | 5.4 |
-| hybrid_c400 | hybrid | 400 | bge-small-en-v1.5 | 75.0 | 96.4 | 100 | 0.858 | 100 | 100 | 5.9 |
-| dense_c180_multilingual | dense | 180 | paraphrase-multilingual-MiniLM-L12-v2 | 71.4 | 85.7 | 92.9 | 0.801 | 100 | 100 | 5.2 |
-| hybrid_c180_multilingual | hybrid | 180 | paraphrase-multilingual-MiniLM-L12-v2 | 75.0 | 92.9 | 100 | 0.843 | 100 | 100 | 6.0 |
+| dense_c180 | dense | 180 | bge-small-en-v1.5 | 82.1 | 96.4 | 96.4 | 0.892 | 87.5 | 75.0 | 9.9 |
+| bm25_c180 | bm25 | 180 | bge-small-en-v1.5 | 82.1 | 100 | 100 | 0.911 | 100 | 100 | 9.8 |
+| hybrid_c180 | hybrid | 180 | bge-small-en-v1.5 | 82.1 | 100 | 100 | 0.899 | 100 | 100 | 10.0 |
+| dense_c400 | dense | 400 | bge-small-en-v1.5 | 75.0 | 96.4 | 96.4 | 0.849 | 87.5 | 75.0 | 7.5 |
+| hybrid_c400 | hybrid | 400 | bge-small-en-v1.5 | 78.6 | 96.4 | 96.4 | 0.875 | 87.5 | 75.0 | 8.6 |
+| dense_c180_multilingual | dense | 180 | paraphrase-multilingual-MiniLM-L12-v2 | 71.4 | 85.7 | 92.9 | 0.801 | 100 | 100 | 7.0 |
+| hybrid_c180_multilingual | hybrid | 180 | paraphrase-multilingual-MiniLM-L12-v2 | 71.4 | 96.4 | 100 | 0.835 | 100 | 100 | 8.7 |
 
 ## Answer quality (LLM: `groq:qwen/qwen3.8-27b`)
 
@@ -21,12 +21,12 @@
 | Key-fact accuracy, answerable (%) | 82.1 | 82.1 | 92.9 |
 | Key-fact accuracy, stressed/Hinglish (%) | 37.5 | 37.5 | 75.0 |
 | Citation hits an expected source (%) | 96.0 | 96.0 | 96.4 |
-| Citation precision (%) | 90.7 | 93.2 | 92.1 |
-| Faithful per LLM judge (%) | 100 | 96.0 | 92.9 |
+| Citation precision (%) | 90.7 | 94.0 | 94.6 |
+| Faithful per LLM judge (%) | 100 | 96.0 | 96.4 |
 | Overall accuracy, all questions (%) | 85.7 | 85.7 | 94.3 |
-| Generation latency p50 (ms) | 10156 | 11049 | 10903 |
-| End-to-end latency p50 (ms) | 10162 | 11230 | 11044 |
-| End-to-end latency p95 (ms) | 13167 | 13521 | 13719 |
+| Generation latency p50 (ms) | 10156 | 9930 | 11933 |
+| End-to-end latency p50 (ms) | 10162 | 9942 | 11951 |
+| End-to-end latency p95 (ms) | 13167 | 13984 | 14162 |
 
 _Latency rows include free-tier rate-limit waiting during the eval run; see results/latency_uncontended.json for model latency._
 
@@ -34,7 +34,7 @@ _Latency rows include free-tier rate-limit waiting during the eval run; see resu
 
 **q22** (stressed, en): wrong / incomplete answer  
 Q: my mom is 81, we are BPL and she gets nothing. is there ANY pension she can get??  
-A: Yes, as a BPL widow aged 81, your mother is eligible for the Indira Gandhi National Widow Pension Scheme (IGNWPS) [4]. This scheme provides a monthly pension of Rs. 300 to BPL widows in the age group of 40 to 79, which was revised to include her age bracket [4]. Additionally, some states like Haryana offer old-age pensions to residents above 59 with an annual income below ₹2 lakh, regardless of BP  
+A: Yes, as a BPL widow aged 81, your mother is eligible for the Indira Gandhi National Widow Pension Scheme (IGNWPS) [4]. This scheme provides a monthly pension of Rs. 300 to BPL widows in the age group of 40 to 79, which was revised effective October 1, 2012 [4]. Please note that the sources do not specify if this age limit has been further extended to include 81-year-olds or if she qualifies for ot  
 Expected sources: pib_elderly_in_india_2025, pib_mosje_booklet_2023, pib_nsap_2025, pib_social_security_2026, wiki_nsas; retrieved: wiki_nsas, pib_apy_factsheet_2025
 
 **q24** (stressed, hinglish): wrong / incomplete answer  
