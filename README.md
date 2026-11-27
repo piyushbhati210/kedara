@@ -9,6 +9,14 @@ configurations.
 
 ![dashboard](docs/dashboard.jpg)
 
+**Why India, and how this maps to Kedara Guide.** The brief offered an India or a US corpus. I chose
+India because I could judge the answers myself, and because it let me test how the assistant handles
+the way many Indian families actually write: informal English and Hinglish. That ties in with Kedara's
+stated aim of being multilingual and culturally tuned. The pipeline is corpus-agnostic: `data/sources.csv`
+drives everything. Pointing it at Bay Area county resources, as Kedara Guide covers today, would need a
+generic HTML cleaner next to the existing PDF and Wikipedia ones (county pages are plain HTML) and a new
+hand-written eval set. Retrieval, refusal, citations and the evaluation harness stay unchanged.
+
 ---
 
 ## Run it
