@@ -19,7 +19,7 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 
 from .chunking import chunk_corpus, embedding_text
-from .config import INDEX_DIR, RagConfig
+from .config import INDEX_DIR, MODEL_CACHE, RagConfig
 from .ingest import load_docs
 
 RRF_K = 60          # standard RRF constant
@@ -38,7 +38,7 @@ def tokenize(text: str) -> list[str]:
 @lru_cache(maxsize=4)
 def get_embedder(model_name: str):
     from fastembed import TextEmbedding
-    return TextEmbedding(model_name=model_name)
+    return TextEmbedding(model_name=model_name, cache_dir=str(MODEL_CACHE))
 
 
 def _embed(model_name: str, texts: list[str], is_query: bool = False) -> np.ndarray:

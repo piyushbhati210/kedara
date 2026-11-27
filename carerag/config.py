@@ -1,6 +1,7 @@
 """Central configuration: paths and the retrieval configurations used in the experiment."""
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, asdict
 from pathlib import Path
 
@@ -12,6 +13,12 @@ DOCS_DIR = DATA / "docs"        # cleaned, sectioned documents (committed -> rep
 INDEX_DIR = DATA / "index"      # chunks + FAISS index per configuration
 RESULTS_DIR = ROOT / "results"
 EVAL_SET = ROOT / "eval" / "questions.jsonl"
+DEV_SET = ROOT / "eval" / "dev_questions.jsonl"
+MODEL_CACHE = ROOT / ".cache" / "fastembed"   # embedding model weights (gitignored)
+
+# Silence noisy-but-harmless Hugging Face Hub warnings on Windows.
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 
 REFUSAL = "I don't know from these sources."
 

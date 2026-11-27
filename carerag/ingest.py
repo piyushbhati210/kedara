@@ -72,6 +72,7 @@ _WS = re.compile(r"\s+")
 
 
 def _norm(text: str) -> str:
+    text = re.sub(r"[-❖]", " ", text)  # PDF private-use bullet glyphs
     text = _WS.sub(" ", text.replace("\xa0", " ")).strip()
     # PDF extraction splits hyphenated words ("community -based"); repair the common case.
     return re.sub(r"(\w) -(?=[a-z])", r"\1-", text)
