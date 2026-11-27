@@ -1,0 +1,7 @@
+{
+ "n": 8,
+ "retrieval_ms_p50": 360.5,
+ "generation_ms_p50": 916,
+ "generation_ms_max": 1119,
+ "total_ms_p50": 1268
+}

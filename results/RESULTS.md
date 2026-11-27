@@ -4,54 +4,44 @@
 
 | config | mode | chunk | embedding | Hit@1 | Hit@3 | Hit@5 | MRR | Hit@5 stressed | Hit@5 Hinglish | p50 ms |
 |---|---|---|---|---|---|---|---|---|---|---|
-| dense_c180 | dense | 180 | bge-small-en-v1.5 | 82.1 | 96.4 | 96.4 | 0.892 | 87.5 | 75.0 | 16.1 |
-| bm25_c180 | bm25 | 180 | bge-small-en-v1.5 | 89.3 | 96.4 | 96.4 | 0.929 | 87.5 | 100 | 18.2 |
-| hybrid_c180 | hybrid | 180 | bge-small-en-v1.5 | 82.1 | 100 | 100 | 0.893 | 100 | 100 | 17.5 |
-| dense_c400 | dense | 400 | bge-small-en-v1.5 | 75.0 | 96.4 | 96.4 | 0.849 | 87.5 | 75.0 | 14.7 |
-| hybrid_c400 | hybrid | 400 | bge-small-en-v1.5 | 75.0 | 96.4 | 100 | 0.858 | 100 | 100 | 20.7 |
-| dense_c180_multilingual | dense | 180 | paraphrase-multilingual-MiniLM-L12-v2 | 71.4 | 85.7 | 92.9 | 0.801 | 100 | 100 | 14.5 |
-| hybrid_c180_multilingual | hybrid | 180 | paraphrase-multilingual-MiniLM-L12-v2 | 75.0 | 92.9 | 100 | 0.843 | 100 | 100 | 19.7 |
+| dense_c180 | dense | 180 | bge-small-en-v1.5 | 82.1 | 96.4 | 96.4 | 0.892 | 87.5 | 75.0 | 5.5 |
+| bm25_c180 | bm25 | 180 | bge-small-en-v1.5 | 89.3 | 96.4 | 96.4 | 0.929 | 87.5 | 100 | 6.5 |
+| hybrid_c180 | hybrid | 180 | bge-small-en-v1.5 | 82.1 | 100 | 100 | 0.893 | 100 | 100 | 6.3 |
+| dense_c400 | dense | 400 | bge-small-en-v1.5 | 75.0 | 96.4 | 96.4 | 0.849 | 87.5 | 75.0 | 5.4 |
+| hybrid_c400 | hybrid | 400 | bge-small-en-v1.5 | 75.0 | 96.4 | 100 | 0.858 | 100 | 100 | 5.9 |
+| dense_c180_multilingual | dense | 180 | paraphrase-multilingual-MiniLM-L12-v2 | 71.4 | 85.7 | 92.9 | 0.801 | 100 | 100 | 5.2 |
+| hybrid_c180_multilingual | hybrid | 180 | paraphrase-multilingual-MiniLM-L12-v2 | 75.0 | 92.9 | 100 | 0.843 | 100 | 100 | 6.0 |
 
-## Answer quality (LLM: `extractive:none`)
+## Answer quality (LLM: `groq:qwen/qwen3.8-27b`)
 
-| metric | dense_c180 | hybrid_c180 |
-|---|---|---|
-| Correct refusals on unanswerable (%) | 42.9 | 42.9 |
-| False refusals on answerable (%) | 10.7 | 10.7 |
-| Key-fact accuracy, answerable (%) | 57.1 | 64.3 |
-| Key-fact accuracy, stressed/Hinglish (%) | 25.0 | 25.0 |
-| Citation hits an expected source (%) | 92.0 | 96.0 |
-| Citation precision (%) | 78.7 | 81.3 |
-| Faithful per LLM judge (%) | None | None |
-| Overall accuracy, all questions (%) | 54.3 | 60.0 |
-| Generation latency p50 (ms) | 1 | 1 |
-| End-to-end latency p50 (ms) | 22 | 17 |
-| End-to-end latency p95 (ms) | 71 | 24 |
+| metric | dense_c180_gate | hybrid_c180_gate | hybrid_c180_nogate |
+|---|---|---|---|
+| Correct refusals on unanswerable (%) | 100 | 100 | 100 |
+| False refusals on answerable (%) | 10.7 | 10.7 | 0 |
+| Key-fact accuracy, answerable (%) | 82.1 | 82.1 | 92.9 |
+| Key-fact accuracy, stressed/Hinglish (%) | 37.5 | 37.5 | 75.0 |
+| Citation hits an expected source (%) | 96.0 | 96.0 | 96.4 |
+| Citation precision (%) | 90.7 | 93.2 | 92.1 |
+| Faithful per LLM judge (%) | 100 | 96.0 | 92.9 |
+| Overall accuracy, all questions (%) | 85.7 | 85.7 | 94.3 |
+| Generation latency p50 (ms) | 10156 | 11049 | 10903 |
+| End-to-end latency p50 (ms) | 10162 | 11230 | 11044 |
+| End-to-end latency p95 (ms) | 13167 | 13521 | 13719 |
 
-## Five worst answers (hybrid_c180)
+_Latency rows include free-tier rate-limit waiting during the eval run; see results/latency_uncontended.json for model latency._
 
-**q29** (unanswerable, hinglish): answered an unanswerable question  
-Q: papa ke liye train ticket mein senior citizen discount milta hai kya?  
-A: EMPOWERMENT OF SENIOR CITIZENS A senior citizen is an individual who is 60 years or older. [3] Some of these include: Financial Security Food Health Care Senior citizen homes [3] Anubhav Bolta Hai Anubhav Bolta is an awareness and knowledge-sharing initiative under the broader Atal Vayo Abhyuday Yojana‘s framework. [1]  
-Expected sources: (none - unanswerable); retrieved: pib_avyay_2026, pib_senior_citizen_day_2024, pib_mosje_booklet_2023
+## Five worst answers (hybrid_c180_nogate)
 
-**q30** (unanswerable, en): answered an unanswerable question  
-Q: What is the Delhi government's monthly old age pension amount?  
-A: Contributions are made through auto - debit at monthly, quarte rly, or half-yearly intervals until age 60, and if returns are inadequate to fund the guaranteed pension, the shortfall is met by the Government. [2] Subscribers can opt to decrease or increase pension amount during the course of the accumulation phase, as per the available monthly pension amounts. [1] 5,000 after the subscriber turns   
-Expected sources: (none - unanswerable); retrieved: wiki_apy, pib_elderly_in_india_2025, pib_social_security_2026
+**q22** (stressed, en): wrong / incomplete answer  
+Q: my mom is 81, we are BPL and she gets nothing. is there ANY pension she can get??  
+A: Yes, as a BPL widow aged 81, your mother is eligible for the Indira Gandhi National Widow Pension Scheme (IGNWPS) [4]. This scheme provides a monthly pension of Rs. 300 to BPL widows in the age group of 40 to 79, which was revised to include her age bracket [4]. Additionally, some states like Haryana offer old-age pensions to residents above 59 with an annual income below ₹2 lakh, regardless of BP  
+Expected sources: pib_elderly_in_india_2025, pib_mosje_booklet_2023, pib_nsap_2025, pib_social_security_2026, wiki_nsas; retrieved: wiki_nsas, pib_apy_factsheet_2025
 
-**q31** (unanswerable, en): answered an unanswerable question  
-Q: How does a reverse mortgage loan work for senior citizens in India?  
-A: Senior Able Citizens for Re -Employment in Dignity (SACRED) Portal The SACRED Portal launched on October 1, 2021 digital platform enables citizens above 60 years of age to register on the portal and find jobs and work opportunities. [1] The portal facilitates virtual matching of preferences between senior citizens and private enterprises for various posit ions, thereby promoting re-employment and   
-Expected sources: (none - unanswerable); retrieved: pib_elderly_in_india_2025, pib_senior_citizen_day_2024, wiki_mwpsc_act
-
-**q33** (unanswerable, en): answered an unanswerable question  
-Q: Which old age homes in Pune accept residents with dementia?  
-A: Utilization of CSR funds for old age homes, day care centers, etc., as per Schedule VII of the Companies Act. [3] through Registered Societies, Panchayati Raj Institutions, Non -Governmental and Voluntary Organisations, as well as recognised youth organisations such as Nehru Yuva Kendra Sangathan (NYKS) for the operation and maintenance of Senior Citizens' Homes (old a ge homes), Continuous Care H  
-Expected sources: (none - unanswerable); retrieved: pib_elderly_in_india_2025, pib_senior_citizen_day_2024, wiki_mwpsc_act
-
-**q05** (factual, en): wrong / incomplete answer  
-Q: How much hospital cover does AB PM-JAY give per family each year?  
-A: • The second pillar of Ayushman Bharat is the Pradhan Mantri - Jan Arogya Yojana (AB PM-JAY), the largest publicly funded health assurance scheme in the world which provides health cover of Rs. [3] hospitals are empanelled under AB PM-JAY to provide healthcare services to scheme beneficiaries. [2] AB PM-JAY has ensured gender equity in access to healthcare services. [2]  
-Expected sources: pib_healthcare_for_all_2025, pib_mohfw_achievements_2025, pib_vayvandana_2024, wiki_pmjay; retrieved: wiki_pmjay, pib_mohfw_achievements_2025, pib_vayvandana_2024
+**q24** (stressed, hinglish): wrong / incomplete answer  
+Q: Maa ko sunne mein dikkat hai, kya sarkar se hearing aid free mil sakta hai?  
+A: Yes, hearing aids are provided under the ADIP Scheme for persons with disabilities [1].
+The National Programme for Prevention and Control of Deafness (NPPCD) aims to provide hearing aids to identified hearing-impaired persons [1].
+In 2025, a total of 37,235 hearing aids were fitted under this programme [1].
+The sources do not specify the exact eligibility criteria or the process to apply for a fre  
+Expected sources: pib_avyay_2026, pib_elderly_in_india_2025, pib_mosje_booklet_2023; retrieved: pib_mohfw_achievements_2025, pib_budget_speech_2023
 

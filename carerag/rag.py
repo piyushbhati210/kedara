@@ -2,8 +2,9 @@
 
 Refusal has two layers:
   1. Retrieval gate (cheap, before the LLM): if even the best retrieved chunk is only weakly
-     similar to the question, refuse without generating. This stops the LLM from "helpfully"
-     answering off-topic questions from its own knowledge.
+     similar to the question, refuse without generating. Used by default only for the
+     extractive backend: with an LLM, the gate-off ablation removed every false refusal and
+     the LLM still refused all unanswerable test questions.
   2. Prompted refusal: the LLM is told to answer only from the numbered sources and to reply
      with the exact refusal sentence otherwise.
 After generation, citations are parsed and validated. An answer that cites nothing (or only
@@ -87,7 +88,7 @@ def extractive_answer(question: str, hits) -> str:
 
 
 def answer(question: str, cfg: RagConfig = DEFAULT, llm: LLM | None = None,
-           use_gate: bool = True) -> dict:
+           use_gate: bool | None = None) -> dict:
     llm = llm or get_llm()
     retriever = Retriever.load(cfg)
 
@@ -96,6 +97,10 @@ def answer(question: str, cfg: RagConfig = DEFAULT, llm: LLM | None = None,
     retrieval_ms = (time.perf_counter() - t0) * 1000
 
     best_sim = max((h.dense_sim for h in hits), default=0.0)
+    if use_gate is None:
+        # The gate is the only refusal mechanism the extractive backend has. With an LLM the
+        # ablation showed it only caused false refusals (results/RESULTS.md), so it is off.
+        use_gate = llm.name == "extractive"
     gated = use_gate and best_sim < GATE.get(cfg.embed_model, 0.0)
 
     t1 = time.perf_counter()

@@ -32,7 +32,7 @@ python -m carerag serve      # dashboard + API at http://127.0.0.1:8000
 
 | backend | how to enable | notes |
 |---|---|---|
-| Groq | `export GROQ_API_KEY=...` (free tier) | default model `llama-3.1-8b-instant` (`GROQ_MODEL` to change) |
+| Groq (used for the reported results) | `export GROQ_API_KEY=...` (free tier; PowerShell: `$env:GROQ_API_KEY="..."`) | generator `qwen/qwen3.8-27b` (thinking off), judge `openai/gpt-oss-20b`; change with `GROQ_MODEL` / `GROQ_JUDGE_MODEL` |
 | Gemini | `export GEMINI_API_KEY=...` (free tier) | default `gemini-2.0-flash` |
 | Ollama | install Ollama, `ollama pull qwen2.5:3b` | fully local; `OLLAMA_MODEL` to change |
 | extractive | nothing — the fallback | no LLM: returns the best-matching cited sentences; refusal comes only from the retrieval gate |
@@ -47,7 +47,7 @@ The cleaned corpus (`data/docs/`) is committed, so `build` still works if a sour
 ```
 sources.csv ──► ingest.py ──────────► chunking.py ─────────► index.py ───────────────► rag.py
  22 URLs        fetch (cached, polite)  section-aware packing   fastembed bge-small        retrieve top-5 (hybrid)
-                clean PDF / Wikipedia   180 words, 40 overlap   FAISS IndexFlatIP (cosine) gate: best sim < 0.60 → refuse
+                clean PDF / Wikipedia   180 words, 40 overlap   FAISS IndexFlatIP (cosine) (no-LLM only: sim < 0.60 → refuse)
                 → data/docs/*.json      "title | section" prefix BM25 (rank-bm25)           LLM: answer only from [1..5], cite
                   {title, section…}                              RRF fusion (k=60)          validate citations → else refuse
 ```
@@ -81,14 +81,14 @@ so there is no need to calibrate BM25 scores against cosine similarities. The ex
 are needed: BM25 nails exact terms (scheme acronyms, "14567", the English keywords inside Hinglish
 questions) while dense retrieval handles vague, emotional questions with no keywords at all.
 
-**Refusal in two layers, then a citation check.**
-1. *Retrieval gate* — if even the best retrieved chunk has cosine similarity < 0.60 the assistant refuses
-   without calling the LLM. The threshold was calibrated on a **separate dev set** (never on the test
-   questions) and set deliberately low, below every answerable dev question, because it should only
-   catch clearly off-topic questions.
-2. *Prompted refusal* — the LLM is told to use only the numbered sources and to reply with the exact
+**Refusal: prompted refusal plus a citation check (and a retrieval gate for the no-LLM backend).**
+1. *Prompted refusal* — the LLM is told to use only the numbered sources and to reply with the exact
    refusal sentence otherwise.
-3. *Citation validation* — citations like `[2]` are parsed and checked against the retrieved list. An
+2. *Retrieval gate* — if the best retrieved chunk has cosine similarity < 0.60, refuse without
+   generating. The threshold was calibrated on a **separate dev set**, never on the test questions. I
+   built this as the first layer for every backend, but the ablation (observation 4) showed it only
+   caused false refusals once an LLM reads the passages, so it is now used only by the extractive backend.
+3. *Citation validation* (all backends) — citations like `[2]` are parsed and checked against the retrieved list. An
    answer with no valid citation is withheld and turned into a refusal: for a family making care
    decisions, an unsupported answer is worse than none.
 
@@ -188,21 +188,29 @@ Full auto-generated tables, including the five worst answers: [`results/RESULTS.
 | dense, multilingual MiniLM | 71.4 | 92.9 | 0.801 | 70.0 | 75.0 | 50.0 |
 | hybrid, multilingual MiniLM | 75.0 | **100** | 0.843 | 75.0 | 75.0 | 75.0 |
 
-**Answer quality** (35 questions, top-5 chunks to the generator):
+**Answer quality** (35 questions, top-5 chunks, generator `qwen/qwen3.8-27b` on Groq):
 
-| metric | dense baseline | hybrid (default) |
-|---|---|---|
-| Correct refusals on unanswerable | 42.9% (3/7) | 42.9% (3/7) |
-| False refusals on answerable | 10.7% (3/28) | 10.7% (3/28) |
-| Key-fact accuracy, answerable | 57.1% | 64.3% |
-| Key-fact accuracy, stressed / Hinglish | 25.0% | 25.0% |
-| Citation hits an expected source | 92.0% | 96.0% |
-| Citation precision | 78.7% | 81.3% |
-| End-to-end latency p50 / p95 | 22 / 71 ms | 17 / 24 ms |
+| metric | dense + gate | hybrid + gate | **hybrid, no gate (final)** | no-LLM extractive (hybrid + gate) |
+|---|---|---|---|---|
+| Correct refusals on unanswerable | 100% (7/7) | 100% (7/7) | **100% (7/7)** | 42.9% (3/7) |
+| False refusals on answerable | 10.7% (3/28) | 10.7% (3/28) | **0% (0/28)** | 10.7% |
+| Key-fact accuracy, answerable | 82.1% | 82.1% | **92.9%** | 64.3% |
+| Key-fact accuracy, stressed / Hinglish | 37.5% | 37.5% | **75.0%** | 25.0% |
+| Citation hits an expected source | 96.0% | 96.0% | 96.4% | 96.0% |
+| Citation precision | 90.7% | 93.2% | 92.1% | 81.3% |
+| Faithful — my manual review | – | – | **96.4% (27/28)** | – |
+| Faithful — LLM judge (`gpt-oss-20b`) | 100% | 96.0% | 92.9% | – |
+| Overall accuracy, all 35 questions | 85.7% | 85.7% | **94.3%** | 60.0% |
 
-> These answer numbers are for the **extractive (no-LLM) backend**, the configuration reproducible with
-> zero setup. Re-run `python -m carerag eval` with an LLM configured to regenerate them; see
-> [`results/RESULTS.md`](results/RESULTS.md) for the latest run.
+**Latency** (final config, measured separately with pauses so the free tier doesn't throttle):
+retrieval p50 0.36 s, generation p50 0.92 s (max 1.1 s), **end-to-end p50 1.3 s**
+([`results/latency_uncontended.json`](results/latency_uncontended.json)). The ~11 s p50 inside
+`RESULTS.md` is mostly Groq free-tier rate-limit waiting during the 210-call eval run, not model time.
+
+**How I scored faithfulness by hand:** I read all 35 final answers against their cited passages. One
+answer was unfaithful (q22, below). The LLM judge disagreed with me twice: it flagged q26 as unsupported,
+but the helpline number it quotes is in the cited passage, and it passed q22's identical answer in one
+run while failing it in another. So I report the judge, but I trust the manual review more.
 
 ### Observations (including where it fails)
 
@@ -219,23 +227,38 @@ Full auto-generated tables, including the five worst answers: [`results/RESULTS.
    "multilingual" model has no special advantage; the English keywords mixed into the question matter more.
 3. **Bigger chunks hurt.** 400-word chunks dropped Hit@1 from 82% to 75%: larger chunks mix several
    schemes, which dilutes the embedding, and give the generator more irrelevant text.
-4. **A similarity threshold alone cannot detect unanswerable questions.** On the test set, the best-chunk
-   similarity of unanswerable questions (0.56–0.70) overlaps with informal answerable ones (0.56–0.68).
-   With the calibrated gate, the extractive backend refused only 3 of 7 unanswerable questions and wrongly
-   refused 3 answerable stressed ones (q21, q23, q26 — two of them the Hinglish/emotional questions a
-   family would actually type). Real refusal needs the LLM to read the passages; the gate is only a
-   cheap first filter, and arguably should be lower still.
-5. **Where it fails worst:** answering unanswerable questions with loosely related text (a question
-   about Delhi's pension amount gets Atal Pension Yojana contribution rules; "reverse mortgage" gets
-   the SACRED jobs portal), and PDF extraction artefacts cutting key numbers out of extracted sentences
-   (q05 lost "₹5 lakh" because the sentence split at "Rs.").
+4. **The refusal gate I designed made things worse, so I removed it for the LLM.** Best-chunk
+   similarity of unanswerable test questions (0.56–0.70) overlaps with informal answerable ones
+   (0.56–0.68), so no threshold separates them. With the gate on, all three false refusals were
+   stressed questions a family would actually type (q21 Hinglish, q23, q26), while the LLM refused all 7
+   unanswerable questions on its own either way. Turning the gate off took stressed/Hinglish accuracy
+   from 37.5% to 75% at no cost in refusals. Caveat: this decision is informed by the test set and only
+   7 unanswerable questions, so a larger unanswerable set should confirm it. The gate stays on for the
+   no-LLM backend, where it is the only refusal mechanism (and refused just 3 of 7).
+5. **Where it still fails** (the worst answers of the final configuration):
+   - **q22, the one unfaithful answer, and the most worrying:** *"my mom is 81, we are BPL…"* The model
+     invented that the mother is a **widow** and gave the widow-pension amount (₹300) instead of the
+     ₹500 old-age pension for 80+. None of the top 5 passages contained the ₹500 figure; the model filled
+     the gap with a plausible but wrong reading of what was retrieved. This also shows a blind spot in
+     my retrieval metric: it scores at **document** level, so q22 counts as a hit (the right Wikipedia
+     article was retrieved) even though the right **passage** was not. Chunk-level labels would catch it.
+   - **q24 (Hinglish, hearing aid):** a faithful but unhelpful answer about a general disability scheme;
+     the senior-specific Rashtriya Vayoshri Yojana was not retrieved.
+   - **q23 (stale source):** correct overall, but it quotes the ₹10,000 maintenance cap from Wikipedia,
+     which a newer PIB explainer says was removed. Conflicting dated sources are a real risk.
+   - **q21:** finds the right card (Vay Vandana), but "apply via the official link in the source" is all
+     it can say about *how*. The corpus barely covers the application process.
+   - Without an LLM (extractive), the failures are cruder: unanswerable questions get loosely related
+     sentences (a Delhi-pension question gets Atal Pension Yojana rules).
 
 ---
 
 ## What I would do next
 
-- **Better refusal:** a small cross-encoder reranker score (or an LLM "is this answerable?" check) as the
-  gate instead of raw cosine similarity, evaluated on a larger unanswerable set.
+- **Catch "filled-in" answers like q22:** a check that every entity or attribute in the answer (widow,
+  age band, amount) appears in the cited passage or the question, and a larger unanswerable and
+  "partly answerable" test set to confirm the gate-off decision.
+- **Reranker:** a small cross-encoder over the top 20, to pull passages like the ₹500 one into the top 5.
 - **Query rewriting for Hinglish:** translate or normalise the question to English before retrieval, and
   answer back in the asker's language.
 - **Fresher, more local data:** state-specific pension and helpline pages, with a `last_verified` date

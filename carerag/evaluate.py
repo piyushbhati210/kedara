@@ -141,7 +141,7 @@ def evaluate_answers(cfg: RagConfig, questions: list[dict], llm: LLM, judge: boo
         rows.append(row)
         flag = "ok " if row["correct"] else "BAD"
         print(f"  [{flag}] {q['id']} {res['latency_ms']['generation']:>7.0f} ms  {res['answer'][:90]!r}")
-    run_name = cfg.name if use_gate else f"{cfg.name}_nogate"
+    run_name = f"{cfg.name}_{'gate' if use_gate else 'nogate'}"
     return {"config": {**cfg.to_dict(), "name": run_name, "use_gate": use_gate},
             "backend": f"{llm.name}:{llm.model}",
             "judge": f"{judge_llm.name}:{judge_llm.model}" if judge_llm else None,
@@ -224,7 +224,7 @@ def run(answer_configs: list[RagConfig] | None = None, llm_choice: str | None = 
         # Experiment 1: dense baseline vs hybrid default. Ablation: the default without the
         # retrieval gate, so refusal is left entirely to the LLM.
         if answer_configs:
-            runs = [(c, True) for c in answer_configs]
+            runs = [(c, llm.name == "extractive") for c in answer_configs]
         else:
             runs = [(BASELINE, True), (DEFAULT, True), (DEFAULT, False)]
         for cfg, use_gate in runs:

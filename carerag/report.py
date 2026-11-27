@@ -55,7 +55,9 @@ def write_report(retrieval: dict, answers: dict) -> str:
         for key, label in labels:
             lines.append(f"| {label} | " + " | ".join(str(a["summary"].get(key)) for a in answers.values()) + " |")
 
-        focus = answers.get(DEFAULT.name) or next(iter(answers.values()))
+        lines += ["", "_Latency rows include free-tier rate-limit waiting during the eval run; "
+                  "see results/latency_uncontended.json for model latency._"]
+        focus = answers.get(f"{DEFAULT.name}_nogate") or next(iter(answers.values()))
         worst = sorted(focus["rows"], key=_severity, reverse=True)[:5]
         lines += ["", f"## Five worst answers ({focus['config']['name']})", ""]
         for row in worst:

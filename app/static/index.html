@@ -333,7 +333,7 @@ async function loadResults() {
   const res = await (await fetch("/api/results")).json();
   const ret = res.retrieval, ans = res.answers;
   const names = Object.keys(ans);
-  const main = ans["hybrid_c180"] || ans[names[names.length - 1]];
+  const main = ans["hybrid_c180_nogate"] || ans[names[names.length - 1]];
   const r0 = ret && (ret["hybrid_c180"] || Object.values(ret)[0]);
   const kpi = (v, k) => `<div class="card kpi"><div class="v">${v ?? "–"}</div><div class="k">${k}</div></div>`;
   $("#kpis").innerHTML = [
