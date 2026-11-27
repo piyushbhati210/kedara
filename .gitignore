@@ -6,3 +6,4 @@ data/raw/
 data/index/
 .env
 *.log
+.claude/

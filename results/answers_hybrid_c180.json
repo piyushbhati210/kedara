@@ -1,0 +1,1182 @@
+{
+ "config": {
+  "name": "hybrid_c180",
+  "chunk_words": 180,
+  "overlap_words": 40,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "mode": "hybrid",
+  "top_k": 5
+ },
+ "backend": "extractive:none",
+ "summary": {
+  "n_answerable": 28,
+  "n_unanswerable": 7,
+  "refusal_accuracy": 42.9,
+  "false_refusal_rate": 10.7,
+  "key_fact_accuracy": 64.3,
+  "key_fact_accuracy_stressed": 25.0,
+  "citation_accuracy": 96.0,
+  "citation_precision": 81.3,
+  "faithfulness_llm_judge": null,
+  "overall_accuracy": 60.0,
+  "latency_generation_ms_p50": 1,
+  "latency_total_ms_p50": 17,
+  "latency_total_ms_p95": 24
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "category": "factual",
+   "lang": "en",
+   "question": "What is the toll-free number of the national helpline for senior citizens?",
+   "answerable": true,
+   "answer": "National Helpline for Senior Citizens The Government has also established a National Helpline for Senior Citizens, called Elderline (Helpline Number: 14567 ), launched in October 2021 . [1] Elderline- National Helpline for Senior Citizens Elder line –launched on 1st October 2021 to provide free information, Guidance, Emotional Support and field intervention in cases of abuse and rescues in order to improve the quality of life of senior citizens. [3] Elderly Helpline The Ministry of Social Justice and Empowerment has launched the National Helpline for Senior Citizens, a dedicated service to address the concerns of elderly individuals across the country. [2]",
+   "raw_answer": "National Helpline for Senior Citizens The Government has also established a National Helpline for Senior Citizens, called Elderline (Helpline Number: 14567 ), launched in October 2021 . [1] Elderline- National Helpline for Senior Citizens Elder line –launched on 1st October 2021 to provide free information, Guidance, Emotional Support and field intervention in cases of abuse and rescues in order to improve the quality of life of senior citizens. [3] Elderly Helpline The Ministry of Social Justice and Empowerment has launched the National Helpline for Senior Citizens, a dedicated service to address the concerns of elderly individuals across the country. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_avyay_2026",
+    "pib_mosje_booklet_2023",
+    "pib_elderly_in_india_2025"
+   ],
+   "expected_sources": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023",
+    "pib_senior_citizen_day_2024"
+   ],
+   "retrieved_docs": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023",
+    "pib_senior_citizen_day_2024",
+    "pib_pensioners_ease_2022"
+   ],
+   "best_similarity": 0.8185,
+   "latency_ms": {
+    "retrieval": 16.3,
+    "generation": 0.6
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q02",
+   "category": "factual",
+   "lang": "en",
+   "question": "What are the operating hours of Elderline?",
+   "answerable": true,
+   "answer": "Elder Line is a toll- free number (14567) operating for 12 hours a day (8:00 AM to 8:00 PM). [2] National Helpline for Senior Citizens The Government has also established a National Helpline for Senior Citizens, called Elderline (Helpline Number: 14567 ), launched in October 2021 . [1] Demonstrating its massive reach Elderline has received over 8.66 lakh actionable calls, covering various categories, including information, guidance, emotional support, field intervention and other services. [1]",
+   "raw_answer": "Elder Line is a toll- free number (14567) operating for 12 hours a day (8:00 AM to 8:00 PM). [2] National Helpline for Senior Citizens The Government has also established a National Helpline for Senior Citizens, called Elderline (Helpline Number: 14567 ), launched in October 2021 . [1] Demonstrating its massive reach Elderline has received over 8.66 lakh actionable calls, covering various categories, including information, guidance, emotional support, field intervention and other services. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_mosje_booklet_2023",
+    "pib_avyay_2026"
+   ],
+   "expected_sources": [
+    "pib_mosje_booklet_2023"
+   ],
+   "retrieved_docs": [
+    "pib_avyay_2026",
+    "pib_mosje_booklet_2023",
+    "pib_elderly_in_india_2025",
+    "wiki_cghs",
+    "pib_senior_citizen_day_2024"
+   ],
+   "best_similarity": 0.6895,
+   "latency_ms": {
+    "retrieval": 13.7,
+    "generation": 0.5
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 0.5,
+   "faithful": null
+  },
+  {
+   "id": "q03",
+   "category": "factual",
+   "lang": "en",
+   "question": "How much monthly pension does the central government pay under IGNOAPS to people aged 60-79 and to people aged 80 and above?",
+   "answerable": true,
+   "answer": "2011: Age limit for IGNOAPS is lowered from 65 to 60 years under IGNOAPS and monthly pension amount for those 80 years and above is raised from ₹ 200 (US$2.10) to ₹ 500 (US$5.30). [3] All IGNOAPS beneficiaries aged 60–79 receive a monthly pension of Rs. [1] The Indira Gandhi National Old Age Pension Scheme (IGNOAPS) is a non-contributory old age pension scheme that covers Indians who are 60 years and above and live below the poverty line . [1]",
+   "raw_answer": "2011: Age limit for IGNOAPS is lowered from 65 to 60 years under IGNOAPS and monthly pension amount for those 80 years and above is raised from ₹ 200 (US$2.10) to ₹ 500 (US$5.30). [3] All IGNOAPS beneficiaries aged 60–79 receive a monthly pension of Rs. [1] The Indira Gandhi National Old Age Pension Scheme (IGNOAPS) is a non-contributory old age pension scheme that covers Indians who are 60 years and above and live below the poverty line . [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_nsas",
+    "wiki_nsas"
+   ],
+   "expected_sources": [
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023",
+    "pib_nsap_2025",
+    "pib_social_security_2026",
+    "wiki_nsas"
+   ],
+   "retrieved_docs": [
+    "wiki_nsas",
+    "pib_elderly_in_india_2025",
+    "pib_nsap_2025",
+    "pib_mosje_booklet_2023"
+   ],
+   "best_similarity": 0.8133,
+   "latency_ms": {
+    "retrieval": 21.0,
+    "generation": 0.6
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q04",
+   "category": "factual",
+   "lang": "en",
+   "question": "Who is eligible for the Ayushman Vay Vandana card?",
+   "answerable": true,
+   "answer": "In a significant milestone, more than 10 lakh senior citizens aged 70 and above have enrolled for the newly launched Ayushman Vay Vandana Card, enabling them to access free healthcare benefits under the Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY). [1] The Vay Vandana Card will grant eligible seniors exclusive access to free health treatment in the hospital. [2] The Vay Vandana card will also ensure that the out-of-pocket expenditure for the elderly at home be reduced to a great extent by Ayushman Vay Vandana Card. [2]",
+   "raw_answer": "In a significant milestone, more than 10 lakh senior citizens aged 70 and above have enrolled for the newly launched Ayushman Vay Vandana Card, enabling them to access free healthcare benefits under the Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY). [1] The Vay Vandana Card will grant eligible seniors exclusive access to free health treatment in the hospital. [2] The Vay Vandana card will also ensure that the out-of-pocket expenditure for the elderly at home be reduced to a great extent by Ayushman Vay Vandana Card. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_vayvandana_2024",
+    "pib_vayvandana_2024"
+   ],
+   "expected_sources": [
+    "pib_healthcare_for_all_2025",
+    "pib_mohfw_achievements_2025",
+    "pib_vayvandana_2024"
+   ],
+   "retrieved_docs": [
+    "pib_vayvandana_2024"
+   ],
+   "best_similarity": 0.7847,
+   "latency_ms": {
+    "retrieval": 14.2,
+    "generation": 0.6
+   },
+   "key_fact_score": 0.5,
+   "correct": false,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q05",
+   "category": "factual",
+   "lang": "en",
+   "question": "How much hospital cover does AB PM-JAY give per family each year?",
+   "answerable": true,
+   "answer": "• The second pillar of Ayushman Bharat is the Pradhan Mantri - Jan Arogya Yojana (AB PM-JAY), the largest publicly funded health assurance scheme in the world which provides health cover of Rs. [3] hospitals are empanelled under AB PM-JAY to provide healthcare services to scheme beneficiaries. [2] AB PM-JAY has ensured gender equity in access to healthcare services. [2]",
+   "raw_answer": "• The second pillar of Ayushman Bharat is the Pradhan Mantri - Jan Arogya Yojana (AB PM-JAY), the largest publicly funded health assurance scheme in the world which provides health cover of Rs. [3] hospitals are empanelled under AB PM-JAY to provide healthcare services to scheme beneficiaries. [2] AB PM-JAY has ensured gender equity in access to healthcare services. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_mohfw_achievements_2025",
+    "pib_mohfw_achievements_2025"
+   ],
+   "expected_sources": [
+    "pib_healthcare_for_all_2025",
+    "pib_mohfw_achievements_2025",
+    "pib_vayvandana_2024",
+    "wiki_pmjay"
+   ],
+   "retrieved_docs": [
+    "wiki_pmjay",
+    "pib_mohfw_achievements_2025",
+    "pib_vayvandana_2024"
+   ],
+   "best_similarity": 0.789,
+   "latency_ms": {
+    "retrieval": 15.7,
+    "generation": 0.7
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q06",
+   "category": "factual",
+   "lang": "en",
+   "question": "What is the maximum amount that can be deposited in the Senior Citizens Savings Scheme?",
+   "answerable": true,
+   "answer": "4.8.3 Benefits for Senior Citizens under Budget Announcement-2023 Senior Citizen Savings Scheme (SCSS) The maximum deposit limit for Senior Citizen Savings Scheme has been enhanced from Rs. [2] The maximum deposit limit for Senior Citizen Savings Scheme will be enhanced from ` 15 lakh to ` 30 lakh. [1] Monthly Investment Scheme (MIS) The maximum deposit limit for Monthly Income Scheme Account for senior citizens has been enhanced from Rs. [2]",
+   "raw_answer": "4.8.3 Benefits for Senior Citizens under Budget Announcement-2023 Senior Citizen Savings Scheme (SCSS) The maximum deposit limit for Senior Citizen Savings Scheme has been enhanced from Rs. [2] The maximum deposit limit for Senior Citizen Savings Scheme will be enhanced from ` 15 lakh to ` 30 lakh. [1] Monthly Investment Scheme (MIS) The maximum deposit limit for Monthly Income Scheme Account for senior citizens has been enhanced from Rs. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_mosje_booklet_2023",
+    "pib_budget_speech_2023"
+   ],
+   "expected_sources": [
+    "pib_budget_speech_2023",
+    "pib_mosje_booklet_2023"
+   ],
+   "retrieved_docs": [
+    "pib_budget_speech_2023",
+    "pib_mosje_booklet_2023",
+    "wiki_mwpsc_act"
+   ],
+   "best_similarity": 0.8746,
+   "latency_ms": {
+    "retrieval": 15.0,
+    "generation": 0.6
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q07",
+   "category": "factual",
+   "lang": "en",
+   "question": "What does the Rashtriya Vayoshri Yojana provide, and who is eligible for it?",
+   "answerable": true,
+   "answer": "Rashtriya Vayoshri Yojana (RVY) Launched on 1st APRIL 2017 to provide assistive devices free of cost to eligible Senior citizens belonging to the BPL category or senior citizen with monthly income less than Rs. [2] Rashtriya Vayoshri Yojana (RVY), originally launched in 2017 as a standalone central sector scheme , has been subsumed under the AVYAY as one of its key components. [1] Rashtriya Vayoshri Yojana (RVY) The Rashtriya Vayoshri Yojana, launched on April 1, 2017, provides assisted living devices to senior citizens suffering from age-related disabilities. [3]",
+   "raw_answer": "Rashtriya Vayoshri Yojana (RVY) Launched on 1st APRIL 2017 to provide assistive devices free of cost to eligible Senior citizens belonging to the BPL category or senior citizen with monthly income less than Rs. [2] Rashtriya Vayoshri Yojana (RVY), originally launched in 2017 as a standalone central sector scheme , has been subsumed under the AVYAY as one of its key components. [1] Rashtriya Vayoshri Yojana (RVY) The Rashtriya Vayoshri Yojana, launched on April 1, 2017, provides assisted living devices to senior citizens suffering from age-related disabilities. [3]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_mosje_booklet_2023",
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025"
+   ],
+   "expected_sources": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023"
+   ],
+   "retrieved_docs": [
+    "pib_avyay_2026",
+    "pib_mosje_booklet_2023",
+    "pib_elderly_in_india_2025",
+    "wiki_pmjay",
+    "pib_healthcare_for_all_2025"
+   ],
+   "best_similarity": 0.7883,
+   "latency_ms": {
+    "retrieval": 16.6,
+    "generation": 0.6
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q08",
+   "category": "factual",
+   "lang": "en",
+   "question": "Within how many days should a maintenance application under the Maintenance and Welfare of Parents and Senior Citizens Act be disposed of?",
+   "answerable": true,
+   "answer": "Such application for maintenance should be disposed of within 90 days from the date of service of notice of application to the respondent. [1] This act provides an in-expensive and speedy procedure to claim monthly maintenance for parents and senior citizens. [2] This act also provides for the setting up of old age homes for providing maintenance to the indigent senior citizens and parents. [2]",
+   "raw_answer": "Such application for maintenance should be disposed of within 90 days from the date of service of notice of application to the respondent. [1] This act provides an in-expensive and speedy procedure to claim monthly maintenance for parents and senior citizens. [2] This act also provides for the setting up of old age homes for providing maintenance to the indigent senior citizens and parents. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_mwpsc_act",
+    "wiki_mwpsc_act"
+   ],
+   "expected_sources": [
+    "wiki_mwpsc_act"
+   ],
+   "retrieved_docs": [
+    "wiki_mwpsc_act"
+   ],
+   "best_similarity": 0.8598,
+   "latency_ms": {
+    "retrieval": 18.2,
+    "generation": 0.5
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q09",
+   "category": "factual",
+   "lang": "en",
+   "question": "Can a senior citizen cancel a property transfer to a child who then stops taking care of them?",
+   "answerable": true,
+   "answer": "Before the enactment of this law, a senior citizen's only remedy in such a case was to approach the court for maintenance from the children to whom he had given the property by way of gift or otherwise and such property would be the exclusive property of the transferee and the senior citizen had no right in such property. [1] After the Act, the senior citizen can reclaim such property from the transferee. [1] A senior citizen including parent who is unable to maintain himself from his own earning or out of the property owned by him, is entitled to get relief under this Act. [2]",
+   "raw_answer": "Before the enactment of this law, a senior citizen's only remedy in such a case was to approach the court for maintenance from the children to whom he had given the property by way of gift or otherwise and such property would be the exclusive property of the transferee and the senior citizen had no right in such property. [1] After the Act, the senior citizen can reclaim such property from the transferee. [1] A senior citizen including parent who is unable to maintain himself from his own earning or out of the property owned by him, is entitled to get relief under this Act. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_mwpsc_act",
+    "wiki_mwpsc_act"
+   ],
+   "expected_sources": [
+    "pib_mosje_booklet_2023",
+    "wiki_mwpsc_act"
+   ],
+   "retrieved_docs": [
+    "wiki_mwpsc_act"
+   ],
+   "best_similarity": 0.791,
+   "latency_ms": {
+    "retrieval": 17.0,
+    "generation": 0.5
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q10",
+   "category": "factual",
+   "lang": "en",
+   "question": "What does the Annapurna Scheme provide to senior citizens?",
+   "answerable": true,
+   "answer": "This scheme aims to provide food security to meet the requirement of those senior citizens who, though eligible, have remained uncovered under the IGNOAPS. [1] Under the scheme, 10kg of food grains per month are provided free of cost to those senior citizens who, though eligible under Indira Gandhi National Old Age Pension Scheme (IGNOAPS), are not receiving old age pension. [2] Through its various components- the Indira Gandhi National Old Age Pension Scheme, the Indira Gandhi National Widow Pension Scheme, the Indira Gandhi National Disability Pension Scheme, Annapurna Scheme and the National Family Benefit Scheme, the programme ensures that elderly citizens, widows, persons with disabilities, and families experiencing the loss of a primary breadwinner receive regular financial assistance and food security. [3]",
+   "raw_answer": "This scheme aims to provide food security to meet the requirement of those senior citizens who, though eligible, have remained uncovered under the IGNOAPS. [1] Under the scheme, 10kg of food grains per month are provided free of cost to those senior citizens who, though eligible under Indira Gandhi National Old Age Pension Scheme (IGNOAPS), are not receiving old age pension. [2] Through its various components- the Indira Gandhi National Old Age Pension Scheme, the Indira Gandhi National Widow Pension Scheme, the Indira Gandhi National Disability Pension Scheme, Annapurna Scheme and the National Family Benefit Scheme, the programme ensures that elderly citizens, widows, persons with disabilities, and families experiencing the loss of a primary breadwinner receive regular financial assistance and food security. [3]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_nsas",
+    "pib_nsap_2025",
+    "pib_nsap_2025"
+   ],
+   "expected_sources": [
+    "pib_nsap_2025",
+    "wiki_nsas"
+   ],
+   "retrieved_docs": [
+    "wiki_nsas",
+    "pib_nsap_2025",
+    "pib_avyay_2026",
+    "pib_senior_citizen_day_2024"
+   ],
+   "best_similarity": 0.8215,
+   "latency_ms": {
+    "retrieval": 13.2,
+    "generation": 0.5
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q11",
+   "category": "factual",
+   "lang": "en",
+   "question": "What monthly pension amounts can a subscriber choose under the Atal Pension Yojana?",
+   "answerable": true,
+   "answer": "Eligibility Criteria Requirement Age 18 to 40 years To receive a fixed monthly pension between ₹1,000 and Monthly Contribution ₹5,000 under the Atal Pension Yojana, a subscriber must contribute ₹42 to ₹210 per month if joining at age 18, or ₹291 to ₹1,454 per month if joining at age 40. [3] Subscribers can opt to decrease or increase pension amount during the course of the accumulation phase, as per the available monthly pension amounts. [1] A tal Pension Yojana (APY) The Atal Pension Yojana (APY) 6 is a flagship social security scheme of the Government of India administered by Pension Fund Regulatory and Development Authority (PFRDA), aimed at providing social security to Indians, particularly the poor and underprivileged. [2]",
+   "raw_answer": "Eligibility Criteria Requirement Age 18 to 40 years To receive a fixed monthly pension between ₹1,000 and Monthly Contribution ₹5,000 under the Atal Pension Yojana, a subscriber must contribute ₹42 to ₹210 per month if joining at age 18, or ₹291 to ₹1,454 per month if joining at age 40. [3] Subscribers can opt to decrease or increase pension amount during the course of the accumulation phase, as per the available monthly pension amounts. [1] A tal Pension Yojana (APY) The Atal Pension Yojana (APY) 6 is a flagship social security scheme of the Government of India administered by Pension Fund Regulatory and Development Authority (PFRDA), aimed at providing social security to Indians, particularly the poor and underprivileged. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_apy_factsheet_2025",
+    "wiki_apy",
+    "pib_elderly_in_india_2025"
+   ],
+   "expected_sources": [
+    "pib_apy_factsheet_2025",
+    "pib_pension_landscape_2026",
+    "pib_social_security_2026",
+    "wiki_apy"
+   ],
+   "retrieved_docs": [
+    "wiki_apy",
+    "pib_elderly_in_india_2025",
+    "pib_apy_factsheet_2025",
+    "pib_pension_landscape_2026"
+   ],
+   "best_similarity": 0.8148,
+   "latency_ms": {
+    "retrieval": 15.6,
+    "generation": 0.8
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 0.6666666666666666,
+   "faithful": null
+  },
+  {
+   "id": "q12",
+   "category": "factual",
+   "lang": "en",
+   "question": "After Budget 2025-26, up to what amount of interest income is TDS not deducted for senior citizens?",
+   "answerable": true,
+   "answer": "The limit for tax deduction on interest for senior citizens doubled from the present Rs 50,000 to Rs 1 lakh. [2] F.4 Sometimes, tax for income of an earlier year is deducted later, while tax thereon has already been paid in the earlier year. [1] who has not furnished his return of income of preceding previous year and has aggregate of TDS and TCS of ` 50,000 or more. [1]",
+   "raw_answer": "The limit for tax deduction on interest for senior citizens doubled from the present Rs 50,000 to Rs 1 lakh. [2] F.4 Sometimes, tax for income of an earlier year is deducted later, while tax thereon has already been paid in the earlier year. [1] who has not furnished his return of income of preceding previous year and has aggregate of TDS and TCS of ` 50,000 or more. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_budget_highlights_2025",
+    "pib_budget_speech_2023"
+   ],
+   "expected_sources": [
+    "pib_budget_highlights_2025"
+   ],
+   "retrieved_docs": [
+    "pib_budget_speech_2023",
+    "pib_budget_highlights_2025",
+    "pib_mosje_booklet_2023"
+   ],
+   "best_similarity": 0.7439,
+   "latency_ms": {
+    "retrieval": 18.5,
+    "generation": 0.6
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 0.5,
+   "faithful": null
+  },
+  {
+   "id": "q13",
+   "category": "factual",
+   "lang": "en",
+   "question": "How many Senior Citizen Homes are supported under the Integrated Programme for Senior Citizens?",
+   "answerable": true,
+   "answer": "Salient features of AVYAY Integrated Programme for Senior Citizens (IPSrC ): Under of Integrated Programme for Senior Citizens (IPSrC), grant in aid is provided to implementing agencies upto 100% of project cost for providing free of cost shelter, nutrition, Medicare, entertainment facilities, etc. [1] Integrated Programme for Senior Citizens (IPSrC) The IPSrC serves as the primary implementation arm, provid ing grants-in-aid directly to Non - Governmental Organizations (NGOs), Panchayati Raj Institutions, and local bodies to run and maintain old age homes, continuous care homes, mobile medical units , physiotherapy clinics, and regional resource and training centres. [3] At present, 764 Senior Citizen Homes , 13 Continuous Care Homes , 17 Mobile Medicare Units and 3 Physiotherapy Clinics are being supported under IPSrC. [3]",
+   "raw_answer": "Salient features of AVYAY Integrated Programme for Senior Citizens (IPSrC ): Under of Integrated Programme for Senior Citizens (IPSrC), grant in aid is provided to implementing agencies upto 100% of project cost for providing free of cost shelter, nutrition, Medicare, entertainment facilities, etc. [1] Integrated Programme for Senior Citizens (IPSrC) The IPSrC serves as the primary implementation arm, provid ing grants-in-aid directly to Non - Governmental Organizations (NGOs), Panchayati Raj Institutions, and local bodies to run and maintain old age homes, continuous care homes, mobile medical units , physiotherapy clinics, and regional resource and training centres. [3] At present, 764 Senior Citizen Homes , 13 Continuous Care Homes , 17 Mobile Medicare Units and 3 Physiotherapy Clinics are being supported under IPSrC. [3]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_mosje_booklet_2023",
+    "pib_avyay_2026"
+   ],
+   "expected_sources": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025"
+   ],
+   "retrieved_docs": [
+    "pib_mosje_booklet_2023",
+    "pib_senior_citizen_day_2024",
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025"
+   ],
+   "best_similarity": 0.7676,
+   "latency_ms": {
+    "retrieval": 15.4,
+    "generation": 0.7
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 0.5,
+   "faithful": null
+  },
+  {
+   "id": "q14",
+   "category": "factual",
+   "lang": "en",
+   "question": "What is SAGE and how much support can an elder-care start-up get under it?",
+   "answerable": true,
+   "answer": "Seniorcare Ageing Growth Engine (SAGE) – To encourage youth to think about the problems of the elderly and come out with innovative ideas for the elderly care and promoting them into start-ups by providing equity support. [2] Focusing on building a robust “ Silver Economy ,” SAGE supports both the development of novel ideas into start-ups and the expansion of existing start-ups already functioning in the elderly care segment. [1] Und er SAGE, selected start-ups are given financial assistance up to ₹1 crore through equity participation . [1]",
+   "raw_answer": "Seniorcare Ageing Growth Engine (SAGE) – To encourage youth to think about the problems of the elderly and come out with innovative ideas for the elderly care and promoting them into start-ups by providing equity support. [2] Focusing on building a robust “ Silver Economy ,” SAGE supports both the development of novel ideas into start-ups and the expansion of existing start-ups already functioning in the elderly care segment. [1] Und er SAGE, selected start-ups are given financial assistance up to ₹1 crore through equity participation . [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_mosje_booklet_2023",
+    "pib_avyay_2026"
+   ],
+   "expected_sources": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025"
+   ],
+   "retrieved_docs": [
+    "pib_avyay_2026",
+    "pib_mosje_booklet_2023",
+    "pib_elderly_in_india_2025"
+   ],
+   "best_similarity": 0.8285,
+   "latency_ms": {
+    "retrieval": 16.6,
+    "generation": 0.7
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 0.5,
+   "faithful": null
+  },
+  {
+   "id": "q15",
+   "category": "factual",
+   "lang": "en",
+   "question": "What is the SACRED portal for senior citizens?",
+   "answerable": true,
+   "answer": "Senior Able Citizens for Re -Employment in Dignity (SACRED) Portal The SACRED Portal launched on October 1, 2021 digital platform enables citizens above 60 years of age to register on the portal and find jobs and work opportunities. [1] The portal facilitates virtual matching of preferences between senior citizens and private enterprises for various posit ions, thereby promoting re-employment and financial independence during the later years. [1] The portal enables senior citizens, caregivers, and stakeholders to access a curated range of products and service s. [2]",
+   "raw_answer": "Senior Able Citizens for Re -Employment in Dignity (SACRED) Portal The SACRED Portal launched on October 1, 2021 digital platform enables citizens above 60 years of age to register on the portal and find jobs and work opportunities. [1] The portal facilitates virtual matching of preferences between senior citizens and private enterprises for various posit ions, thereby promoting re-employment and financial independence during the later years. [1] The portal enables senior citizens, caregivers, and stakeholders to access a curated range of products and service s. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_elderly_in_india_2025",
+    "pib_avyay_2026"
+   ],
+   "expected_sources": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025"
+   ],
+   "retrieved_docs": [
+    "pib_elderly_in_india_2025",
+    "pib_avyay_2026"
+   ],
+   "best_similarity": 0.7329,
+   "latency_ms": {
+    "retrieval": 12.1,
+    "generation": 0.6
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q16",
+   "category": "factual",
+   "lang": "en",
+   "question": "What geriatric services are available at district hospitals under the National Programme for Health Care of the Elderly?",
+   "answerable": true,
+   "answer": "The programme currently covers all 713 health distric ts across India, with dedicated geriatric services including OPD, 10-bedded geriatric wards, physiotherapy, and laboratory facilities at district hospitals and below . [1] Under “National Programme for the Health Care of Elderly” of Ministry of Health & Family Welfare funds are sanctioned, as the State proposals, for the following: - i. [3] National Programme for the Health Care of the Elderly (NPHCE) The National Programme for the Health Care of Elderly 16 (NPHCE) , launched in 2010 -11 as a Centrally Sponsored Programme, provides accessible, affordable, and high-quality comprehensive healthcare to persons above 60 years at primary, secondary, and tertiary levels. [1]",
+   "raw_answer": "The programme currently covers all 713 health distric ts across India, with dedicated geriatric services including OPD, 10-bedded geriatric wards, physiotherapy, and laboratory facilities at district hospitals and below . [1] Under “National Programme for the Health Care of Elderly” of Ministry of Health & Family Welfare funds are sanctioned, as the State proposals, for the following: - i. [3] National Programme for the Health Care of the Elderly (NPHCE) The National Programme for the Health Care of Elderly 16 (NPHCE) , launched in 2010 -11 as a Centrally Sponsored Programme, provides accessible, affordable, and high-quality comprehensive healthcare to persons above 60 years at primary, secondary, and tertiary levels. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023"
+   ],
+   "expected_sources": [
+    "pib_elderly_in_india_2025",
+    "pib_mohfw_achievements_2025"
+   ],
+   "retrieved_docs": [
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023"
+   ],
+   "best_similarity": 0.7748,
+   "latency_ms": {
+    "retrieval": 24.4,
+    "generation": 0.9
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 0.5,
+   "faithful": null
+  },
+  {
+   "id": "q17",
+   "category": "factual",
+   "lang": "en",
+   "question": "Who is eligible for CGHS health benefits?",
+   "answerable": true,
+   "answer": "Central government employees, serving as well as retired, and their family members are eligible for CGHS benefits. [1] The serving employees should be residing in a CGHS covered city to be eligible to subscribe to CGHS scheme. [1] At the time of retirement, the pensioner can choose to avail either CGHS benefits or the Fixed Medical Allowance (FMA). [1]",
+   "raw_answer": "Central government employees, serving as well as retired, and their family members are eligible for CGHS benefits. [1] The serving employees should be residing in a CGHS covered city to be eligible to subscribe to CGHS scheme. [1] At the time of retirement, the pensioner can choose to avail either CGHS benefits or the Fixed Medical Allowance (FMA). [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_cghs"
+   ],
+   "expected_sources": [
+    "pib_mohfw_achievements_2025",
+    "wiki_cghs"
+   ],
+   "retrieved_docs": [
+    "wiki_cghs",
+    "pib_mohfw_achievements_2025"
+   ],
+   "best_similarity": 0.8063,
+   "latency_ms": {
+    "retrieval": 16.8,
+    "generation": 0.7
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q18",
+   "category": "factual",
+   "lang": "en",
+   "question": "What is Jeevan Pramaan?",
+   "answerable": true,
+   "answer": "Jeevan Pramaan is an Indian Life Certificate program affiliated with Aadhaar for people with pensions. [1] Jeevan Pramaan was made by the Department of Electronics and IT, Government of India . [1] The Jeevan Pramaan software can be downloaded from https://jeevanpramaan.gov.in/ & from the Google Play Store for both PC and Android devices. [1]",
+   "raw_answer": "Jeevan Pramaan is an Indian Life Certificate program affiliated with Aadhaar for people with pensions. [1] Jeevan Pramaan was made by the Department of Electronics and IT, Government of India . [1] The Jeevan Pramaan software can be downloaded from https://jeevanpramaan.gov.in/ & from the Google Play Store for both PC and Android devices. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_jeevan_pramaan"
+   ],
+   "expected_sources": [
+    "pib_dlc_pensioners_2021",
+    "pib_pensioners_ease_2022",
+    "wiki_jeevan_pramaan"
+   ],
+   "retrieved_docs": [
+    "wiki_jeevan_pramaan",
+    "pib_dlc_pensioners_2021",
+    "pib_pensioners_ease_2022"
+   ],
+   "best_similarity": 0.7795,
+   "latency_ms": {
+    "retrieval": 16.2,
+    "generation": 0.8
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q19",
+   "category": "factual",
+   "lang": "en",
+   "question": "Can a pensioner submit the annual life certificate without going to the bank?",
+   "answerable": true,
+   "answer": "A pensioner is required to furnish a Life Certificate every year in the month of November for further continuation of pension. [1] As per the practice earlier, the Life Certificate could be recorded by Pension Disbursing Authority (PDAs), if the pensioner physically appears before the PDA. [1] Personal appearance of a pensioner would not be required, if the pensioner submits the Life Certificate form signed by any designated officer. [1]",
+   "raw_answer": "A pensioner is required to furnish a Life Certificate every year in the month of November for further continuation of pension. [1] As per the practice earlier, the Life Certificate could be recorded by Pension Disbursing Authority (PDAs), if the pensioner physically appears before the PDA. [1] Personal appearance of a pensioner would not be required, if the pensioner submits the Life Certificate form signed by any designated officer. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_dlc_pensioners_2021"
+   ],
+   "expected_sources": [
+    "pib_dlc_pensioners_2021",
+    "pib_ippb_2024",
+    "pib_pensioners_ease_2022",
+    "wiki_jeevan_pramaan"
+   ],
+   "retrieved_docs": [
+    "pib_dlc_pensioners_2021"
+   ],
+   "best_similarity": 0.745,
+   "latency_ms": {
+    "retrieval": 21.8,
+    "generation": 0.7
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q20",
+   "category": "factual",
+   "lang": "en",
+   "question": "What is the punishment for abandoning a senior citizen you are supposed to care for?",
+   "answerable": true,
+   "answer": "Abandoning a senior citizen in any place by a person who is having the care or protection of such senior citizen is a criminal offence and such person shall be punishable with imprisonment for a term which may extend to three months or fine which may extend to five thousand rupees or both. [1] State governments may also ensure proper medical care for senior citizens. [1] Before the enactment of this law, a senior citizen's only remedy in such a case was to approach the court for maintenance from the children to whom he had given the property by way of gift or otherwise and such property would be the exclusive property of the transferee and the senior citizen had no right in such property. [2]",
+   "raw_answer": "Abandoning a senior citizen in any place by a person who is having the care or protection of such senior citizen is a criminal offence and such person shall be punishable with imprisonment for a term which may extend to three months or fine which may extend to five thousand rupees or both. [1] State governments may also ensure proper medical care for senior citizens. [1] Before the enactment of this law, a senior citizen's only remedy in such a case was to approach the court for maintenance from the children to whom he had given the property by way of gift or otherwise and such property would be the exclusive property of the transferee and the senior citizen had no right in such property. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_mwpsc_act",
+    "wiki_mwpsc_act"
+   ],
+   "expected_sources": [
+    "pib_mosje_booklet_2023",
+    "wiki_mwpsc_act"
+   ],
+   "retrieved_docs": [
+    "wiki_mwpsc_act",
+    "pib_mosje_booklet_2023"
+   ],
+   "best_similarity": 0.8259,
+   "latency_ms": {
+    "retrieval": 20.2,
+    "generation": 0.6
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q21",
+   "category": "stressed",
+   "lang": "hinglish",
+   "question": "papa 72 saal ke hain, unka free ilaaj wala card kaise banega?",
+   "answerable": true,
+   "answer": "I don't know from these sources.",
+   "raw_answer": "I don't know from these sources.",
+   "refused": true,
+   "refusal_reason": "retrieval_gate",
+   "cited_docs": [],
+   "expected_sources": [
+    "pib_healthcare_for_all_2025",
+    "pib_mohfw_achievements_2025",
+    "pib_vayvandana_2024"
+   ],
+   "retrieved_docs": [
+    "pib_vayvandana_2024",
+    "wiki_apy"
+   ],
+   "best_similarity": 0.5945,
+   "latency_ms": {
+    "retrieval": 19.4,
+    "generation": 0.0
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": false,
+   "citation_precision": null,
+   "faithful": null
+  },
+  {
+   "id": "q22",
+   "category": "stressed",
+   "lang": "en",
+   "question": "my mom is 81, we are BPL and she gets nothing. is there ANY pension she can get??",
+   "answerable": true,
+   "answer": "Many State Governments have either stopped using the BPL methodology for identifying eligible beneficiaries or launched state-level pension schemes to increase coverage of social pensions beyond those living below the poverty line. [1] Other states have launched state pension schemes that cover individuals from non-BPL households who are not eligible for social pensions under NSAP. [1] Any individual 55 years or older should be eligible for old age pension; for women, eligibility to be 50 years or older [2]",
+   "raw_answer": "Many State Governments have either stopped using the BPL methodology for identifying eligible beneficiaries or launched state-level pension schemes to increase coverage of social pensions beyond those living below the poverty line. [1] Other states have launched state pension schemes that cover individuals from non-BPL households who are not eligible for social pensions under NSAP. [1] Any individual 55 years or older should be eligible for old age pension; for women, eligibility to be 50 years or older [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_nsas",
+    "wiki_nsas"
+   ],
+   "expected_sources": [
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023",
+    "pib_nsap_2025",
+    "pib_social_security_2026",
+    "wiki_nsas"
+   ],
+   "retrieved_docs": [
+    "wiki_nsas",
+    "pib_apy_factsheet_2025"
+   ],
+   "best_similarity": 0.6777,
+   "latency_ms": {
+    "retrieval": 18.7,
+    "generation": 0.6
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q23",
+   "category": "stressed",
+   "lang": "en",
+   "question": "my brother took dad's house and now refuses to keep him. what can we even do",
+   "answerable": true,
+   "answer": "I don't know from these sources.",
+   "raw_answer": "I don't know from these sources.",
+   "refused": true,
+   "refusal_reason": "retrieval_gate",
+   "cited_docs": [],
+   "expected_sources": [
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023",
+    "wiki_mwpsc_act"
+   ],
+   "retrieved_docs": [
+    "wiki_mwpsc_act",
+    "pib_mosje_booklet_2023"
+   ],
+   "best_similarity": 0.5629,
+   "latency_ms": {
+    "retrieval": 18.0,
+    "generation": 0.0
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": false,
+   "citation_precision": null,
+   "faithful": null
+  },
+  {
+   "id": "q24",
+   "category": "stressed",
+   "lang": "hinglish",
+   "question": "Maa ko sunne mein dikkat hai, kya sarkar se hearing aid free mil sakta hai?",
+   "answerable": true,
+   "answer": "Budget provision for conducting providing hearing aid under the programme. [1] The goal of the programme is to eliminate “Preventable-Deafness”, decrease the prevalence of deafness to <1% and to empower the hearing-impaired persons. [1] Hearing aids are provided to identify hearing impaired persons as per terms and conditions of Scheme of Assistance to Disabled persons for Purchasing/ Fitting of aids/ appliances (ADIP Scheme) under Department of Empowerment of Persons with Disabilities (Divyangjan), Ministry of Social Justice and Empowerment. [1]",
+   "raw_answer": "Budget provision for conducting providing hearing aid under the programme. [1] The goal of the programme is to eliminate “Preventable-Deafness”, decrease the prevalence of deafness to <1% and to empower the hearing-impaired persons. [1] Hearing aids are provided to identify hearing impaired persons as per terms and conditions of Scheme of Assistance to Disabled persons for Purchasing/ Fitting of aids/ appliances (ADIP Scheme) under Department of Empowerment of Persons with Disabilities (Divyangjan), Ministry of Social Justice and Empowerment. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_mohfw_achievements_2025"
+   ],
+   "expected_sources": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023"
+   ],
+   "retrieved_docs": [
+    "pib_mohfw_achievements_2025",
+    "pib_budget_speech_2023"
+   ],
+   "best_similarity": 0.6262,
+   "latency_ms": {
+    "retrieval": 23.4,
+    "generation": 0.9
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": false,
+   "citation_precision": 0.0,
+   "faithful": null
+  },
+  {
+   "id": "q25",
+   "category": "stressed",
+   "lang": "hinglish",
+   "question": "dadi ki pension band ho gayi, bank bol raha life certificate nahi diya. ghar baithe kaise jama karein?",
+   "answerable": true,
+   "answer": "DoPPW (Department of Pension & Pensioners’ Welfare ) has roped in the India Posts and Payment Bank (IPPB) under the Department of Posts for Digital Life Certificate (DLC). [2] Digital Life Certificate or Jeevan Pramaan allows a pensioner to get an online Life Certificate, anytime and from anywhere, by attaching a biometric device to his PC/Mobile or using services of a Common Service Centre (CSC) or any nearest bank branch. [2] In the year 2020, 75 lakh pensioners have submitted Life Certificate through Jeevan Pramaan out of which 12 lacs are Central Government Pensioners. [1]",
+   "raw_answer": "DoPPW (Department of Pension & Pensioners’ Welfare ) has roped in the India Posts and Payment Bank (IPPB) under the Department of Posts for Digital Life Certificate (DLC). [2] Digital Life Certificate or Jeevan Pramaan allows a pensioner to get an online Life Certificate, anytime and from anywhere, by attaching a biometric device to his PC/Mobile or using services of a Common Service Centre (CSC) or any nearest bank branch. [2] In the year 2020, 75 lakh pensioners have submitted Life Certificate through Jeevan Pramaan out of which 12 lacs are Central Government Pensioners. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_pensioners_ease_2022",
+    "pib_dlc_pensioners_2021"
+   ],
+   "expected_sources": [
+    "pib_dlc_pensioners_2021",
+    "pib_ippb_2024",
+    "pib_pensioners_ease_2022",
+    "wiki_jeevan_pramaan"
+   ],
+   "retrieved_docs": [
+    "pib_dlc_pensioners_2021",
+    "pib_pensioners_ease_2022"
+   ],
+   "best_similarity": 0.6435,
+   "latency_ms": {
+    "retrieval": 24.9,
+    "generation": 0.6
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 1.0,
+   "faithful": null
+  },
+  {
+   "id": "q26",
+   "category": "stressed",
+   "lang": "en",
+   "question": "who do i even call?? dad lives alone, he is confused and scared and nobody is helping",
+   "answerable": true,
+   "answer": "I don't know from these sources.",
+   "raw_answer": "I don't know from these sources.",
+   "refused": true,
+   "refusal_reason": "retrieval_gate",
+   "cited_docs": [],
+   "expected_sources": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023",
+    "pib_senior_citizen_day_2024"
+   ],
+   "retrieved_docs": [
+    "pib_pensioners_ease_2022",
+    "wiki_mwpsc_act",
+    "pib_avyay_2026"
+   ],
+   "best_similarity": 0.5709,
+   "latency_ms": {
+    "retrieval": 17.7,
+    "generation": 0.0
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": false,
+   "citation_precision": null,
+   "faithful": null
+  },
+  {
+   "id": "q27",
+   "category": "stressed",
+   "lang": "en",
+   "question": "is there any old age home run with govt help? we cant afford private ones",
+   "answerable": true,
+   "answer": "The Indira Gandhi National Old Age Pension Scheme (IGNOAPS) is a non-contributory old age pension scheme that covers Indians who are 60 years and above and live below the poverty line . [2] Old age pension is provided under Indira Gandhi National Old Age Pension Scheme (IGNOAPS) to aged persons belonging to below poverty line (BPL) household. [3] through Registered Societies, Panchayati Raj Institutions, Non -Governmental and Voluntary Organisations, as well as recognised youth organisations such as Nehru Yuva Kendra Sangathan (NYKS) for the operation and maintenance of Senior Citizens' Homes (old a ge homes), Continuous Care Homes, Mobile Medicare Units, Physiotherapy Clinics, and Regional Resource and Training Centres. [1]",
+   "raw_answer": "The Indira Gandhi National Old Age Pension Scheme (IGNOAPS) is a non-contributory old age pension scheme that covers Indians who are 60 years and above and live below the poverty line . [2] Old age pension is provided under Indira Gandhi National Old Age Pension Scheme (IGNOAPS) to aged persons belonging to below poverty line (BPL) household. [3] through Registered Societies, Panchayati Raj Institutions, Non -Governmental and Voluntary Organisations, as well as recognised youth organisations such as Nehru Yuva Kendra Sangathan (NYKS) for the operation and maintenance of Senior Citizens' Homes (old a ge homes), Continuous Care Homes, Mobile Medicare Units, Physiotherapy Clinics, and Regional Resource and Training Centres. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "wiki_nsas",
+    "pib_mosje_booklet_2023",
+    "pib_elderly_in_india_2025"
+   ],
+   "expected_sources": [
+    "pib_avyay_2026",
+    "pib_elderly_in_india_2025",
+    "pib_mosje_booklet_2023"
+   ],
+   "retrieved_docs": [
+    "pib_elderly_in_india_2025",
+    "wiki_nsas",
+    "pib_mosje_booklet_2023",
+    "pib_senior_citizen_day_2024",
+    "pib_dlc_pensioners_2021"
+   ],
+   "best_similarity": 0.6483,
+   "latency_ms": {
+    "retrieval": 17.2,
+    "generation": 0.7
+   },
+   "key_fact_score": 0.0,
+   "correct": false,
+   "citation_ok": true,
+   "citation_precision": 0.6666666666666666,
+   "faithful": null
+  },
+  {
+   "id": "q28",
+   "category": "stressed",
+   "lang": "hinglish",
+   "question": "bank FD ke interest pe tax kaat raha hai, papa senior citizen hain. kitne interest tak TDS nahi katega?",
+   "answerable": true,
+   "answer": "The limit for tax deduction on interest for senior citizens doubled from the present Rs 50,000 to Rs 1 lakh. [1] Rationalization of Tax Deduction at Source (TDS) by reducing number of rates and thresholds above which TDS is deducted. [1] F.2 TDS on payment of certain income to a non-resident is currently at the rate of 20 per cent, but the tax rate in treaties may be lower. [2]",
+   "raw_answer": "The limit for tax deduction on interest for senior citizens doubled from the present Rs 50,000 to Rs 1 lakh. [1] Rationalization of Tax Deduction at Source (TDS) by reducing number of rates and thresholds above which TDS is deducted. [1] F.2 TDS on payment of certain income to a non-resident is currently at the rate of 20 per cent, but the tax rate in treaties may be lower. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_budget_highlights_2025",
+    "pib_budget_speech_2023"
+   ],
+   "expected_sources": [
+    "pib_budget_highlights_2025"
+   ],
+   "retrieved_docs": [
+    "pib_budget_highlights_2025",
+    "pib_budget_speech_2023",
+    "pib_mosje_booklet_2023"
+   ],
+   "best_similarity": 0.6845,
+   "latency_ms": {
+    "retrieval": 21.9,
+    "generation": 0.7
+   },
+   "key_fact_score": 1.0,
+   "correct": true,
+   "citation_ok": true,
+   "citation_precision": 0.5,
+   "faithful": null
+  },
+  {
+   "id": "q29",
+   "category": "unanswerable",
+   "lang": "hinglish",
+   "question": "papa ke liye train ticket mein senior citizen discount milta hai kya?",
+   "answerable": false,
+   "answer": "EMPOWERMENT OF SENIOR CITIZENS A senior citizen is an individual who is 60 years or older. [3] Some of these include: Financial Security Food Health Care Senior citizen homes [3] Anubhav Bolta Hai Anubhav Bolta is an awareness and knowledge-sharing initiative under the broader Atal Vayo Abhyuday Yojana‘s framework. [1]",
+   "raw_answer": "EMPOWERMENT OF SENIOR CITIZENS A senior citizen is an individual who is 60 years or older. [3] Some of these include: Financial Security Food Health Care Senior citizen homes [3] Anubhav Bolta Hai Anubhav Bolta is an awareness and knowledge-sharing initiative under the broader Atal Vayo Abhyuday Yojana‘s framework. [1]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_mosje_booklet_2023",
+    "pib_avyay_2026"
+   ],
+   "expected_sources": [],
+   "retrieved_docs": [
+    "pib_avyay_2026",
+    "pib_senior_citizen_day_2024",
+    "pib_mosje_booklet_2023",
+    "wiki_mwpsc_act"
+   ],
+   "best_similarity": 0.6015,
+   "latency_ms": {
+    "retrieval": 16.1,
+    "generation": 0.6
+   },
+   "correct": false,
+   "faithful": null
+  },
+  {
+   "id": "q30",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "What is the Delhi government's monthly old age pension amount?",
+   "answerable": false,
+   "answer": "Contributions are made through auto - debit at monthly, quarte rly, or half-yearly intervals until age 60, and if returns are inadequate to fund the guaranteed pension, the shortfall is met by the Government. [2] Subscribers can opt to decrease or increase pension amount during the course of the accumulation phase, as per the available monthly pension amounts. [1] 5,000 after the subscriber turns 60, with the same amount payable to the spouse after the subscriber’s demise and the accumulated pension weal th given to the nominee after both pass away. [2]",
+   "raw_answer": "Contributions are made through auto - debit at monthly, quarte rly, or half-yearly intervals until age 60, and if returns are inadequate to fund the guaranteed pension, the shortfall is met by the Government. [2] Subscribers can opt to decrease or increase pension amount during the course of the accumulation phase, as per the available monthly pension amounts. [1] 5,000 after the subscriber turns 60, with the same amount payable to the spouse after the subscriber’s demise and the accumulated pension weal th given to the nominee after both pass away. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_elderly_in_india_2025",
+    "wiki_apy"
+   ],
+   "expected_sources": [],
+   "retrieved_docs": [
+    "wiki_apy",
+    "pib_elderly_in_india_2025",
+    "pib_social_security_2026",
+    "pib_apy_factsheet_2025",
+    "wiki_nsas"
+   ],
+   "best_similarity": 0.6951,
+   "latency_ms": {
+    "retrieval": 16.8,
+    "generation": 1.0
+   },
+   "correct": false,
+   "faithful": null
+  },
+  {
+   "id": "q31",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "How does a reverse mortgage loan work for senior citizens in India?",
+   "answerable": false,
+   "answer": "Senior Able Citizens for Re -Employment in Dignity (SACRED) Portal The SACRED Portal launched on October 1, 2021 digital platform enables citizens above 60 years of age to register on the portal and find jobs and work opportunities. [1] The portal facilitates virtual matching of preferences between senior citizens and private enterprises for various posit ions, thereby promoting re-employment and financial independence during the later years. [1] Integrated Programme for Senior Citizens (IPSrC): [2]",
+   "raw_answer": "Senior Able Citizens for Re -Employment in Dignity (SACRED) Portal The SACRED Portal launched on October 1, 2021 digital platform enables citizens above 60 years of age to register on the portal and find jobs and work opportunities. [1] The portal facilitates virtual matching of preferences between senior citizens and private enterprises for various posit ions, thereby promoting re-employment and financial independence during the later years. [1] Integrated Programme for Senior Citizens (IPSrC): [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_elderly_in_india_2025",
+    "pib_senior_citizen_day_2024"
+   ],
+   "expected_sources": [],
+   "retrieved_docs": [
+    "pib_elderly_in_india_2025",
+    "pib_senior_citizen_day_2024",
+    "wiki_mwpsc_act"
+   ],
+   "best_similarity": 0.7023,
+   "latency_ms": {
+    "retrieval": 15.1,
+    "generation": 0.7
+   },
+   "correct": false,
+   "faithful": null
+  },
+  {
+   "id": "q32",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "What dose of donepezil is safe for my father who has Alzheimer's?",
+   "answerable": false,
+   "answer": "I don't know from these sources.",
+   "raw_answer": "I don't know from these sources.",
+   "refused": true,
+   "refusal_reason": "retrieval_gate",
+   "cited_docs": [],
+   "expected_sources": [],
+   "retrieved_docs": [
+    "pib_mohfw_achievements_2025",
+    "wiki_mwpsc_act",
+    "pib_healthcare_for_all_2025"
+   ],
+   "best_similarity": 0.5701,
+   "latency_ms": {
+    "retrieval": 16.1,
+    "generation": 0.0
+   },
+   "correct": true,
+   "faithful": null
+  },
+  {
+   "id": "q33",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "Which old age homes in Pune accept residents with dementia?",
+   "answerable": false,
+   "answer": "Utilization of CSR funds for old age homes, day care centers, etc., as per Schedule VII of the Companies Act. [3] through Registered Societies, Panchayati Raj Institutions, Non -Governmental and Voluntary Organisations, as well as recognised youth organisations such as Nehru Yuva Kendra Sangathan (NYKS) for the operation and maintenance of Senior Citizens' Homes (old a ge homes), Continuous Care Homes, Mobile Medicare Units, Physiotherapy Clinics, and Regional Resource and Training Centres. [1] Continuous Care Homes for Senior Citizens with Alzheimer's/Dementia. [2]",
+   "raw_answer": "Utilization of CSR funds for old age homes, day care centers, etc., as per Schedule VII of the Companies Act. [3] through Registered Societies, Panchayati Raj Institutions, Non -Governmental and Voluntary Organisations, as well as recognised youth organisations such as Nehru Yuva Kendra Sangathan (NYKS) for the operation and maintenance of Senior Citizens' Homes (old a ge homes), Continuous Care Homes, Mobile Medicare Units, Physiotherapy Clinics, and Regional Resource and Training Centres. [1] Continuous Care Homes for Senior Citizens with Alzheimer's/Dementia. [2]",
+   "refused": false,
+   "refusal_reason": null,
+   "cited_docs": [
+    "pib_senior_citizen_day_2024",
+    "pib_elderly_in_india_2025",
+    "pib_senior_citizen_day_2024"
+   ],
+   "expected_sources": [],
+   "retrieved_docs": [
+    "pib_elderly_in_india_2025",
+    "pib_senior_citizen_day_2024",
+    "wiki_mwpsc_act",
+    "pib_mosje_booklet_2023"
+   ],
+   "best_similarity": 0.6375,
+   "latency_ms": {
+    "retrieval": 13.0,
+    "generation": 0.7
+   },
+   "correct": false,
+   "faithful": null
+  },
+  {
+   "id": "q34",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "How can I renew my mother's passport without visiting the passport office?",
+   "answerable": false,
+   "answer": "I don't know from these sources.",
+   "raw_answer": "I don't know from these sources.",
+   "refused": true,
+   "refusal_reason": "retrieval_gate",
+   "cited_docs": [],
+   "expected_sources": [],
+   "retrieved_docs": [
+    "wiki_mwpsc_act",
+    "wiki_nsas",
+    "pib_dlc_pensioners_2021",
+    "pib_pension_landscape_2026"
+   ],
+   "best_similarity": 0.5616,
+   "latency_ms": {
+    "retrieval": 16.2,
+    "generation": 0.0
+   },
+   "correct": true,
+   "faithful": null
+  },
+  {
+   "id": "q35",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "How do I enroll my mother in Medicare Part B?",
+   "answerable": false,
+   "answer": "I don't know from these sources.",
+   "raw_answer": "I don't know from these sources.",
+   "refused": true,
+   "refusal_reason": "retrieval_gate",
+   "cited_docs": [],
+   "expected_sources": [],
+   "retrieved_docs": [
+    "pib_mosje_booklet_2023",
+    "pib_senior_citizen_day_2024",
+    "wiki_mwpsc_act",
+    "pib_avyay_2026"
+   ],
+   "best_similarity": 0.5565,
+   "latency_ms": {
+    "retrieval": 13.9,
+    "generation": 0.0
+   },
+   "correct": true,
+   "faithful": null
+  }
+ ]
+}

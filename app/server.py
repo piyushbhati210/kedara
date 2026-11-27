@@ -27,7 +27,8 @@ STATIC = ROOT / "app" / "static"
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    Retriever.load(DEFAULT)  # load the index + embedding model once, not on the first question
+    # Load the index and run one query so the embedding model is warm before the first user.
+    Retriever.load(DEFAULT).search("warm up", k=1)
     yield
 
 
