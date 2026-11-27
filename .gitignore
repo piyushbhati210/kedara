@@ -9,3 +9,4 @@ data/index/
 .claude/
 *.pdf
 !docs/*.pdf
+_notes/
