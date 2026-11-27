@@ -19,9 +19,15 @@ from .config import DEFAULT, REFUSAL, RagConfig
 from .index import Retriever, tokenize
 from .llm import LLM, get_llm
 
-# Minimum cosine similarity of the best chunk, per embedding model (see README for calibration).
-GATE = {"BAAI/bge-small-en-v1.5": 0.55,
-        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": 0.35}
+# Minimum cosine similarity of the best chunk, per embedding model. Calibrated on the separate
+# dev set (eval/dev_questions.jsonl, `python -m carerag calibrate`), never on the test questions.
+# The gate is deliberately conservative: it should only catch clearly off-topic questions
+# (informal/Hinglish phrasing scores lower than clean English), so it sits ~0.1 below the
+# lowest answerable dev question. On-topic-but-unanswerable questions are left to the LLM.
+#   bge-small:      answerable dev min 0.697, unanswerable dev max 0.623 -> 0.60
+#   multilingual:   answerable dev min 0.538, unanswerable dev max 0.604 (overlap) -> 0.45
+GATE = {"BAAI/bge-small-en-v1.5": 0.60,
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": 0.45}
 
 SYSTEM_PROMPT = f"""You are a care-resource assistant for Indian families looking after an ageing parent.
 You answer questions about government schemes, pensions, health cover, helplines and laws for senior citizens.
