@@ -21,6 +21,11 @@ python -m carerag build      # fetch + clean 22 sources, chunk, embed, build 3 F
 python -m carerag eval       # run the evaluation, writes results/RESULTS.md
 ```
 
+Set `GROQ_API_KEY` first (free, see below) to reproduce the reported numbers; the eval run takes about
+10 minutes on the free tier because of rate limits. Without any key everything still runs, using the
+no-LLM extractive backend, and `python -m carerag eval --retrieval-only` reproduces the retrieval
+experiment in under a minute.
+
 Then ask questions from the terminal or the dashboard:
 
 ```bash
@@ -86,7 +91,7 @@ questions) while dense retrieval handles vague, emotional questions with no keyw
    refusal sentence otherwise.
 2. *Retrieval gate* — if the best retrieved chunk has cosine similarity < 0.60, refuse without
    generating. The threshold was calibrated on a **separate dev set**, never on the test questions. I
-   built this as the first layer for every backend, but the ablation (observation 4) showed it only
+   built this as the first layer for every backend, but the ablation (observation 3) showed it only
    caused false refusals once an LLM reads the passages, so it is now used only by the extractive backend.
 3. *Citation validation* (all backends) — citations like `[2]` are parsed and checked against the retrieved list. An
    answer with no valid citation is withheld and turned into a refusal: for a family making care
@@ -188,7 +193,7 @@ Full auto-generated tables, including the five worst answers: [`results/RESULTS.
 | dense, multilingual MiniLM | 71.4 | 92.9 | 0.801 | 70.0 | **75.0** | 50.0 |
 | hybrid, multilingual MiniLM | 71.4 | **100** | 0.835 | 75.0 | 62.5 | **75.0** |
 
-<sub>BM25 uses light plural stemming ("medicines" → "medicine"), added after the first run; see observation 6.
+<sub>BM25 uses light plural stemming ("medicines" → "medicine"), added after the first run; see observation 5.
 Before it, BM25 alone had Hit@1 89.3 / MRR 0.929 and the default hybrid MRR 0.893.</sub>
 
 **Answer quality** (35 questions, top-5 chunks, generator `qwen/qwen3.8-27b` on Groq):
@@ -225,14 +230,13 @@ I report the judge, but I trust the manual review more.
    Dense retrieval is the reverse. Fusing them gave the only configurations with **100% Hit@5**, which is
    what the generator actually sees. Hybrid did not improve Hit@1 over dense, though: RRF with equal
    weights sometimes lets a mediocre dense hit outrank BM25's exact match (q02, q12).
-2. **The multilingual embedding model was worse, against my expectation.** I expected
-   `paraphrase-multilingual-MiniLM` to help with Hinglish, but it had the lowest Hit@1 and MRR of all
-   configurations and did not beat bge-small on Hinglish Hit@1. Romanised Hindi is neither English nor Devanagari, so a
-   "multilingual" model has no special advantage; the English keywords mixed into the question matter more.
-3. **Bigger chunks hurt.** 400-word chunks lowered Hit@1 and MRR for both dense (82% → 75%) and hybrid:
-   larger chunks mix several schemes, which dilutes the embedding, and give the generator more
-   irrelevant text.
-4. **The refusal gate I designed made things worse, so I removed it for the LLM.** Best-chunk
+2. **The multilingual model was worse, against my expectation; bigger chunks were worse, as expected.**
+   I expected `paraphrase-multilingual-MiniLM` to help with Hinglish, but it had the lowest Hit@1 and MRR
+   of all configurations and did not beat bge-small on Hinglish Hit@1. Romanised Hindi is neither English
+   nor Devanagari, so a "multilingual" model has no special advantage; the English keywords mixed into the
+   question matter more. 400-word chunks lowered Hit@1 for dense (82% → 75%) and hybrid, because larger
+   chunks mix several schemes and dilute the embedding.
+3. **The refusal gate I designed made things worse, so I removed it for the LLM.** Best-chunk
    similarity of unanswerable test questions (0.56–0.70) overlaps with informal answerable ones
    (0.56–0.68), so no threshold separates them. With the gate on, all three false refusals were
    stressed questions a family would actually type (q21 Hinglish, q23, q26), while the LLM refused all 7
@@ -240,7 +244,7 @@ I report the judge, but I trust the manual review more.
    from 37.5% to 75% at no cost in refusals. Caveat: this decision is informed by the test set and only
    7 unanswerable questions, so a larger unanswerable set should confirm it. The gate stays on for the
    no-LLM backend, where it is the only refusal mechanism (and refused just 3 of 7).
-5. **Where it still fails** (the worst answers of the final configuration):
+4. **Where it still fails** (the worst answers of the final configuration):
    - **q22, the one unfaithful answer, and the most worrying:** *"my mom is 81, we are BPL…"* The model
      invented that the mother is a **widow** and gave the widow-pension amount (₹300) instead of the
      ₹500 old-age pension for 80+. None of the top 5 passages contained the ₹500 figure; the model filled
@@ -255,7 +259,7 @@ I report the judge, but I trust the manual review more.
      it can say about *how*. The corpus barely covers the application process.
    - Without an LLM (extractive), the failures are cruder: unanswerable questions get loosely related
      sentences (a Delhi-pension question gets Atal Pension Yojana rules).
-6. **A bug found by using the app, and a fix that isn't free.** Trying the dashboard, *"my age is 23, can
+5. **A bug found by using the app, and a fix that isn't free.** Trying the dashboard, *"my age is 23, can
    i get free medicine"* was refused, although the corpus covers the National Free Drugs Service
    Initiative. Dense search ranked that passage 4th, but BM25 had no stemming ("medicine" ≠ "medicines")
    and matched "age" to dozens of senior-citizen passages, so after fusion it fell to 12th. Light plural

@@ -1,11 +1,12 @@
+# Tested versions in comments (Python 3.14, Windows 11).
 # Core pipeline (CPU only, no PyTorch needed)
-requests>=2.31
-beautifulsoup4>=4.12
-pypdf>=4.0
-numpy>=1.26
-fastembed>=0.4          # ONNX sentence embeddings (BAAI/bge-small-en-v1.5)
-faiss-cpu>=1.8          # vector store
-rank-bm25>=0.2.2        # sparse retrieval for hybrid search
+requests>=2.31          # tested 2.34.2
+beautifulsoup4>=4.12    # tested 4.15.0
+pypdf>=4.0              # tested 7.2.0
+numpy>=1.26             # tested 2.5.5
+fastembed>=0.4          # tested 0.9.1  (ONNX sentence embeddings, BAAI/bge-small-en-v1.5)
+faiss-cpu>=1.8          # tested 1.16.0 (vector store)
+rank-bm25>=0.2.2        # tested 0.2.2  (sparse retrieval for hybrid search)
 # API + dashboard
-fastapi>=0.110
-uvicorn>=0.29
+fastapi>=0.110          # tested 0.165.0
+uvicorn>=0.29           # tested 0.54.0

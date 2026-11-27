@@ -7,3 +7,5 @@ data/index/
 .env
 *.log
 .claude/
+*.pdf
+!docs/*.pdf
