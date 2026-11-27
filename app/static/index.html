@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask-a-Care-Resource</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --paper: rgba(255, 255, 255, 0.78);
+    --ink: #2a2926;
+    --muted: #6f6a62;
+    --line: rgba(42, 41, 38, 0.10);
+    --sage: #5e7d6b;
+    --sage-soft: #e7eee9;
+    --clay: #b9714f;
+    --clay-soft: #f6e9e2;
+    --radius: 18px;
+    --shadow: 0 10px 40px rgba(60, 50, 40, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink); background: var(--cream); line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .serif { font-family: "Fraunces", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+
+  /* ---------- background slideshow ---------- */
+  .slides { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+  .slide {
+    position: absolute; inset: -4%; background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 2.4s ease-in-out; transform: scale(1.04);
+  }
+  .slide.on { opacity: 1; animation: drift 14s ease-out forwards; }
+  @keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+  .veil {
+    position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(250,247,242,0.80) 0%, rgba(250,247,242,0.88) 45%, rgba(250,247,242,0.95) 100%);
+    backdrop-filter: blur(2px);
+  }
+  @media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } .slide { transition: none; } }
+
+  /* ---------- layout ---------- */
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: 1080px; margin: 0 auto; padding: 22px 24px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand .mark { font-family: "Fraunces", Georgia, serif; font-size: 22px; }
+  .brand .sub { color: var(--muted); font-size: 13px; }
+  nav { display: flex; gap: 4px; background: var(--paper); padding: 4px; border-radius: 999px;
+        border: 1px solid var(--line); backdrop-filter: blur(10px); }
+  nav button {
+    border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--muted);
+    padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: all .2s;
+  }
+  nav button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 6px rgba(0,0,0,.07); }
+  main { max-width: 1080px; margin: 0 auto; padding: 8px 24px 64px; }
+  .view { display: none; animation: fade .35s ease; }
+  .view.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--paper); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.7); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+
+  /* ---------- ask ---------- */
+  .hero { text-align: center; padding: 48px 12px 28px; }
+  .hero h1 { font-size: clamp(30px, 4.4vw, 46px); margin: 0 0 10px; line-height: 1.15; }
+  .hero p { color: var(--muted); margin: 0 auto; max-width: 560px; font-size: 16px; }
+  .ask { max-width: 760px; margin: 0 auto; padding: 10px; }
+  .ask form { display: flex; gap: 8px; align-items: flex-end; }
+  .ask textarea {
+    flex: 1; resize: none; border: 0; outline: none; background: transparent; font: inherit;
+    font-size: 16px; padding: 12px 14px; min-height: 52px; max-height: 160px; color: var(--ink);
+  }
+  .btn {
+    border: 0; background: var(--sage); color: #fff; font: inherit; font-weight: 500; font-size: 15px;
+    padding: 12px 22px; border-radius: 12px; cursor: pointer; transition: transform .15s, opacity .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:disabled { opacity: .55; cursor: wait; transform: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 760px; margin: 16px auto 0; }
+  .chip {
+    border: 1px solid var(--line); background: rgba(255,255,255,0.6); color: var(--muted);
+    font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all .2s;
+  }
+  .chip:hover { color: var(--ink); background: #fff; }
+
+  .answer { max-width: 760px; margin: 26px auto 0; padding: 26px 28px; display: none; }
+  .answer.show { display: block; animation: fade .35s ease; }
+  .answer .label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+  .answer .text { font-size: 17px; white-space: pre-wrap; }
+  .answer .text sup a {
+    display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 1px; border-radius: 6px;
+    background: var(--sage-soft); color: var(--sage); font-size: 11px; font-weight: 600;
+    text-decoration: none; line-height: 18px; text-align: center; vertical-align: 2px;
+  }
+  .answer.refused .text { color: var(--clay); }
+  .refusal-note { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--clay-soft); font-size: 14px; color: #7a4a33; }
+  .answer.refused .refusal-note { display: block; }
+  .meta-line { margin-top: 16px; font-size: 12px; color: var(--muted); }
+  .sources { margin-top: 20px; display: grid; gap: 10px; }
+  .src {
+    padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.7); border: 1px solid var(--line);
+    transition: box-shadow .25s, border-color .25s;
+  }
+  .src.flash { border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-soft); }
+  .src .head { display: flex; gap: 10px; align-items: baseline; }
+  .src .n { color: var(--sage); font-weight: 600; font-size: 13px; }
+  .src .t { font-weight: 500; font-size: 14px; }
+  .src .s { color: var(--muted); font-size: 12px; }
+  .src details { margin-top: 6px; }
+  .src summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+  .src .snip { font-size: 13px; color: #4a4741; margin-top: 6px; white-space: pre-wrap; }
+  .src a.link { font-size: 12px; color: var(--sage); }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.5);
+             border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- evaluation ---------- */
+  .section-title { margin: 34px 0 6px; font-size: 26px; }
+  .section-sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; max-width: 720px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .kpi { padding: 18px 20px; }
+  .kpi .v { font-family: "Fraunces", Georgia, serif; font-size: 34px; line-height: 1.1; }
+  .kpi .k { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .panel { padding: 22px 24px; margin-top: 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-weight: 500; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  tr.best td { background: rgba(94,125,107,0.07); }
+  td.num { font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; border-radius: 99px; background: var(--sage-soft); min-width: 120px; position: relative; }
+  .bar > span { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--sage); }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--sage-soft); color: var(--sage); }
+  .tag.bad { background: var(--clay-soft); color: var(--clay); }
+  .empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
+
+  /* ---------- sources ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .doc { padding: 16px 18px; }
+  .doc .kind { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .doc .name { margin: 4px 0 8px; font-size: 15px; font-weight: 500; }
+  .doc a { font-size: 12px; color: var(--sage); word-break: break-all; }
+
+  footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 28px; color: var(--muted); font-size: 12px; text-align: center; }
+  footer a { color: inherit; }
+
+  @media (max-width: 640px) {
+    header { flex-direction: column; align-items: flex-start; padding: 16px; }
+    main { padding: 4px 16px 48px; }
+    .ask form { flex-direction: column; align-items: stretch; }
+    .answer { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="slides" aria-hidden="true">
+  <div class="slide on" style="background-image:url('/static/img/slide1.jpg')"></div>
+  <div class="slide" style="background-image:url('/static/img/slide2.jpg')"></div>
+  <div class="slide" style="background-image:url('/static/img/slide3.jpg')"></div>
+  <div class="slide" style="background-image:url('/static/img/slide4.jpg')"></div>
+</div>
+<div class="veil"></div>
+
+<header>
+  <div class="brand"><span class="mark">Ask&#8209;a&#8209;Care&#8209;Resource</span><span class="sub">for families caring for ageing parents</span></div>
+  <nav>
+    <button class="active" data-view="ask">Ask</button>
+    <button data-view="eval">Evaluation</button>
+    <button data-view="sources">Sources</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ASK -->
+  <section class="view active" id="view-ask">
+    <div class="hero">
+      <h1>Clear answers about care schemes,<br>straight from official sources.</h1>
+      <p>Ask about pensions, health cover, helplines or legal rights for senior citizens in India. Every answer cites where it came from &mdash; and says so when the sources don&rsquo;t know.</p>
+    </div>
+    <div class="card ask">
+      <form id="ask-form">
+        <textarea id="q" rows="1" placeholder="e.g. My father is 72. Can he get free hospital treatment?" aria-label="Your question"></textarea>
+        <button class="btn" id="ask-btn" type="submit">Ask</button>
+      </form>
+    </div>
+    <div class="chips" id="chips"></div>
+
+    <div class="card answer" id="answer">
+      <div class="label">Answer</div>
+      <div class="text" id="answer-text"></div>
+      <div class="refusal-note" id="refusal-note"></div>
+      <div class="sources" id="answer-sources"></div>
+      <div class="meta-line" id="answer-meta"></div>
+    </div>
+  </section>
+
+  <!-- EVALUATION -->
+  <section class="view" id="view-eval">
+    <h2 class="section-title">How well does it work?</h2>
+    <p class="section-sub">Measured on 35 hand-written questions: 20 factual, 8 written the way a stressed family member asks (informal or Hinglish), and 7 that the sources cannot answer.</p>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card panel">
+      <h3 style="margin:0 0 4px">Experiment: retrieval configurations</h3>
+      <p class="section-sub" style="margin-bottom:10px">Document-level Hit@k and MRR against the expected sources (answerable questions only).</p>
+      <div id="retrieval-table" class="empty">Run <code>python -m carerag eval</code> to populate.</div>
+    </div>
+
+    <div class="card panel">
+      <h3 style="margin:0 0 4px">Answer quality</h3>
+      <p class="section-sub" style="margin-bottom:10px" id="answer-backend"></p>
+      <div id="answer-table" class="empty">No answer evaluation yet.</div>
+    </div>
+
+    <div class="card panel">
+      <h3 style="margin:0 0 10px">Every question, every answer</h3>
+      <div id="rows-table" class="empty">No answer evaluation yet.</div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="view" id="view-sources">
+    <h2 class="section-title">The corpus</h2>
+    <p class="section-sub" id="corpus-sub">Official PIB explainers and Wikipedia articles on schemes for senior citizens.</p>
+    <div class="grid" id="source-grid"></div>
+  </section>
+</main>
+
+<footer>
+  Information only &mdash; always confirm amounts and eligibility with the relevant office. In an emergency call 112; Elderline is 14567.<br>
+  Photos from Unsplash (Unsplash License): <a href="https://unsplash.com/photos/NTMePVo_Z_I" target="_blank" rel="noopener">1</a>,
+  <a href="https://unsplash.com/photos/KFtGgduiaN4" target="_blank" rel="noopener">2</a>,
+  <a href="https://unsplash.com/photos/2bdFaVAC_J4" target="_blank" rel="noopener">3</a>,
+  <a href="https://unsplash.com/photos/4vr9a_sdJ78" target="_blank" rel="noopener">4</a>.
+</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* slideshow */
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  let i = 0;
+  setInterval(() => {
+    slides[i].classList.remove("on");
+    i = (i + 1) % slides.length;
+    slides[i].classList.add("on");
+  }, 9000);
+})();
+
+/* tabs */
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + b.dataset.view));
+}));
+
+/* example questions */
+const EXAMPLES = [
+  "What is the Elderline helpline number?",
+  "papa 72 saal ke hain, free ilaaj wala card kaise banega?",
+  "my mom is 81 and BPL, is there any pension for her?",
+  "Can a parent take back property from a child who neglects them?",
+];
+$("#chips").innerHTML = EXAMPLES.map(q => `<button class="chip" type="button">${esc(q)}</button>`).join("");
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { $("#q").value = c.textContent; ask(); }));
+
+const q = $("#q");
+q.addEventListener("input", () => { q.style.height = "auto"; q.style.height = q.scrollHeight + "px"; });
+q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } });
+$("#ask-form").addEventListener("submit", e => { e.preventDefault(); ask(); });
+
+function withCitations(text) {
+  return esc(text).replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (_, g) =>
+    g.split(",").map(n => `<sup><a href="#src-${n.trim()}" data-n="${n.trim()}">${n.trim()}</a></sup>`).join(""));
+}
+
+async function ask() {
+  const question = q.value.trim();
+  if (question.length < 3) return;
+  const btn = $("#ask-btn");
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  const box = $("#answer");
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question}) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.statusText);
+    box.classList.toggle("refused", data.refused);
+    $("#answer-text").innerHTML = withCitations(data.answer);
+    const reason = {retrieval_gate: "No passage in the corpus was close enough to your question.",
+                    llm: "The retrieved passages did not contain the answer.",
+                    no_valid_citation: "The draft answer could not be tied to a source, so it was withheld."}[data.refusal_reason] || "";
+    $("#refusal-note").innerHTML = data.refused
+      ? `${esc(reason)} For anything urgent, Elderline (14567, toll-free) can guide you. The closest passages are listed below.` : "";
+    const list = data.refused ? data.retrieved.slice(0, 3) : data.citations;
+    $("#answer-sources").innerHTML = list.map((c, idx) => `
+      <div class="src" id="src-${c.n ?? idx + 1}">
+        <div class="head"><span class="n">${data.refused ? "~" : "[" + c.n + "]"}</span><span class="t">${esc(c.title)}</span></div>
+        <div class="s">${esc(c.section)}</div>
+        <details><summary>Show passage</summary><div class="snip">${esc(c.text)}</div></details>
+        <a class="link" href="${esc(c.url)}" target="_blank" rel="noopener">Open source &#8599;</a>
+      </div>`).join("");
+    $("#answer-meta").textContent =
+      `${data.backend} · ${data.config} · retrieval ${Math.round(data.latency_ms.retrieval)} ms · generation ${Math.round(data.latency_ms.generation)} ms`;
+    box.classList.add("show");
+    box.querySelectorAll("sup a").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      const el = document.getElementById("src-" + a.dataset.n);
+      if (!el) return;
+      el.scrollIntoView({behavior: "smooth", block: "center"});
+      el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400);
+    }));
+  } catch (err) {
+    box.classList.add("show", "refused");
+    $("#answer-text").textContent = "Something went wrong: " + err.message;
+    $("#answer-sources").innerHTML = ""; $("#refusal-note").textContent = ""; $("#answer-meta").textContent = "";
+  } finally {
+    btn.disabled = false; btn.textContent = "Ask";
+  }
+}
+
+/* evaluation tab */
+async function loadResults() {
+  const res = await (await fetch("/api/results")).json();
+  const ret = res.retrieval, ans = res.answers;
+  const names = Object.keys(ans);
+  const main = ans["hybrid_c180"] || ans[names[names.length - 1]];
+  const r0 = ret && (ret["hybrid_c180"] || Object.values(ret)[0]);
+  const kpi = (v, k) => `<div class="card kpi"><div class="v">${v ?? "–"}</div><div class="k">${k}</div></div>`;
+  $("#kpis").innerHTML = [
+    kpi(r0 ? r0.all["hit@5"] + "%" : null, "Hit@5 · right source in top 5"),
+    kpi(r0 ? r0.all.mrr : null, "MRR · mean reciprocal rank"),
+    kpi(main ? main.summary.refusal_accuracy + "%" : null, "Correct “I don’t know”"),
+    kpi(main ? main.summary.key_fact_accuracy + "%" : null, "Key facts correct"),
+    kpi(main ? main.summary.citation_accuracy + "%" : null, "Citations hit right source"),
+  ].join("");
+
+  if (ret) {
+    const rows = Object.entries(ret);
+    const best = Math.max(...rows.map(([, r]) => r.all.mrr));
+    $("#retrieval-table").className = "";
+    $("#retrieval-table").innerHTML = `<table><thead><tr><th>Config</th><th>Mode</th><th>Chunk</th><th>Embedding</th>
+      <th>Hit@1</th><th>Hit@5</th><th>MRR</th><th>Hinglish Hit@5</th><th></th></tr></thead><tbody>${
+      rows.map(([n, r]) => `<tr class="${r.all.mrr === best ? "best" : ""}"><td>${esc(n)}</td><td>${r.config.mode}</td>
+        <td class="num">${r.config.chunk_words}</td><td>${esc(r.config.embed_model.split("/").pop())}</td>
+        <td class="num">${r.all["hit@1"]}</td><td class="num">${r.all["hit@5"]}</td><td class="num">${r.all.mrr}</td>
+        <td class="num">${r.hinglish["hit@5"] ?? "–"}</td>
+        <td><div class="bar"><span style="width:${r.all.mrr * 100}%"></span></div></td></tr>`).join("")}</tbody></table>`;
+  }
+  if (names.length) {
+    $("#answer-backend").textContent = "Generator: " + ans[names[0]].backend;
+    const metrics = [["refusal_accuracy", "Correct refusals (unanswerable) %"], ["false_refusal_rate", "False refusals (answerable) %"],
+      ["key_fact_accuracy", "Key-fact accuracy %"], ["key_fact_accuracy_stressed", "Key-fact accuracy, stressed/Hinglish %"],
+      ["citation_accuracy", "Citation hits expected source %"], ["citation_precision", "Citation precision %"],
+      ["faithfulness_llm_judge", "Faithful per LLM judge %"], ["latency_total_ms_p50", "Latency p50 (ms)"], ["latency_total_ms_p95", "Latency p95 (ms)"]];
+    $("#answer-table").className = "";
+    $("#answer-table").innerHTML = `<table><thead><tr><th>Metric</th>${names.map(n => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>${
+      metrics.map(([k, l]) => `<tr><td>${l}</td>${names.map(n => `<td class="num">${ans[n].summary[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    $("#rows-table").className = "";
+    $("#rows-table").innerHTML = `<table><thead><tr><th>#</th><th>Type</th><th>Question</th><th>Answer</th><th>Result</th></tr></thead><tbody>${
+      main.rows.map(r => `<tr><td>${r.id}</td><td>${r.category}</td>
+        <td style="white-space:normal;min-width:220px">${esc(r.question)}</td>
+        <td style="white-space:normal;min-width:280px;color:#4a4741">${esc(r.answer)}</td>
+        <td><span class="tag ${r.correct ? "" : "bad"}">${r.correct ? "correct" : "miss"}</span></td></tr>`).join("")}</tbody></table>`;
+  }
+}
+
+async function loadMeta() {
+  const m = await (await fetch("/api/meta")).json();
+  $("#corpus-sub").textContent = `${m.n_sources} official PIB explainers and Wikipedia articles, split into ${m.n_chunks} searchable passages.`;
+  $("#source-grid").innerHTML = m.sources.map(s => `<div class="card doc">
+      <div class="kind">${s.kind === "pdf" ? "PIB explainer (PDF)" : "Wikipedia"}</div>
+      <div class="name">${esc(s.topic)}</div>
+      <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>`).join("");
+}
+
+loadMeta().catch(console.error);
+loadResults().catch(console.error);
+</script>
+</body>
+</html>
