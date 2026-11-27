@@ -29,7 +29,7 @@ from pathlib import Path
 from .config import (BASELINE, DEFAULT, DEV_SET, EVAL_SET, EXPERIMENT_CONFIGS, RESULTS_DIR,
                      RagConfig)
 from .index import Retriever
-from .llm import LLM, get_llm
+from .llm import LLM, get_judge, get_llm
 from .rag import answer
 
 KS = (1, 3, 5)
@@ -114,10 +114,12 @@ def key_fact_score(text: str, must_include: list[list[str]]) -> float:
     return hits / len(must_include)
 
 
-def evaluate_answers(cfg: RagConfig, questions: list[dict], llm: LLM, judge: bool = True) -> dict:
+def evaluate_answers(cfg: RagConfig, questions: list[dict], llm: LLM, judge: bool = True,
+                     use_gate: bool = True) -> dict:
+    judge_llm = get_judge(llm) if judge else None
     rows = []
     for q in questions:
-        res = answer(q["question"], cfg, llm)
+        res = answer(q["question"], cfg, llm, use_gate=use_gate)
         expected = set(q["expected_sources"])
         cited_docs = [c["doc_id"] for c in res["citations"]]
         row = {"id": q["id"], "category": q["category"], "lang": q["lang"],
@@ -135,11 +137,14 @@ def evaluate_answers(cfg: RagConfig, questions: list[dict], llm: LLM, judge: boo
                                          if cited_docs else None)
         else:
             row["correct"] = res["refused"]
-        row["faithful"] = judge_faithfulness(llm, res) if judge else None
+        row["faithful"] = judge_faithfulness(judge_llm, res) if judge_llm else None
         rows.append(row)
         flag = "ok " if row["correct"] else "BAD"
         print(f"  [{flag}] {q['id']} {res['latency_ms']['generation']:>7.0f} ms  {res['answer'][:90]!r}")
-    return {"config": cfg.to_dict(), "backend": f"{llm.name}:{llm.model}",
+    run_name = cfg.name if use_gate else f"{cfg.name}_nogate"
+    return {"config": {**cfg.to_dict(), "name": run_name, "use_gate": use_gate},
+            "backend": f"{llm.name}:{llm.model}",
+            "judge": f"{judge_llm.name}:{judge_llm.model}" if judge_llm else None,
             "summary": summarise_answers(rows), "rows": rows}
 
 
@@ -216,11 +221,18 @@ def run(answer_configs: list[RagConfig] | None = None, llm_choice: str | None = 
     if not retrieval_only:
         llm = get_llm(llm_choice)
         print(f"[answers] LLM backend: {llm.name}:{llm.model}")
-        for cfg in answer_configs or [BASELINE, DEFAULT]:
-            print(f"[answers] config {cfg.name}")
-            answers[cfg.name] = evaluate_answers(cfg, questions, llm, judge=judge)
-            _dump(RESULTS_DIR / f"answers_{cfg.name}.json", answers[cfg.name])
-            print("   ", json.dumps(answers[cfg.name]["summary"]))
+        # Experiment 1: dense baseline vs hybrid default. Ablation: the default without the
+        # retrieval gate, so refusal is left entirely to the LLM.
+        if answer_configs:
+            runs = [(c, True) for c in answer_configs]
+        else:
+            runs = [(BASELINE, True), (DEFAULT, True), (DEFAULT, False)]
+        for cfg, use_gate in runs:
+            result = evaluate_answers(cfg, questions, llm, judge=judge, use_gate=use_gate)
+            name = result["config"]["name"]
+            print(f"[answers] {name}:", json.dumps(result["summary"]))
+            answers[name] = result
+            _dump(RESULTS_DIR / f"answers_{name}.json", result)
     from .report import write_report
     write_report(retrieval, answers)
     return {"retrieval": retrieval, "answers": answers}
