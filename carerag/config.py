@@ -16,9 +16,8 @@ EVAL_SET = ROOT / "eval" / "questions.jsonl"
 DEV_SET = ROOT / "eval" / "dev_questions.jsonl"
 MODEL_CACHE = ROOT / ".cache" / "fastembed"   # embedding model weights (gitignored)
 
-# Silence noisy-but-harmless Hugging Face Hub warnings on Windows.
+# Silence a noisy-but-harmless Hugging Face Hub warning on Windows (no symlink support).
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 
 REFUSAL = "I don't know from these sources."
 
