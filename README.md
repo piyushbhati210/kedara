@@ -7,7 +7,7 @@ when the corpus doesn't contain the answer. The larger half of the work is the e
 hand-written test set, retrieval and answer metrics, and an experiment comparing seven retrieval
 configurations.
 
-![dashboard](docs/dashboard.png)
+![dashboard](docs/dashboard.jpg)
 
 ---
 
