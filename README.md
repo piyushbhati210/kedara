@@ -303,4 +303,4 @@ I report the judge, but I trust the manual review more.
   (with grep over the cleaned corpus to locate facts); I reviewed every answer in `results/`.
 - Background photos: Unsplash, under the Unsplash License (links in the dashboard footer).
 
-**Time spent:** _(fill in before submitting)_
+**Time spent:** About 4 hours (with AI coding assistance).
