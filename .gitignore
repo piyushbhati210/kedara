@@ -10,3 +10,4 @@ data/index/
 *.pdf
 !docs/*.pdf
 _notes/
+video/
